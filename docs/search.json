@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "msc/index.html",
+    "href": "msc/index.html",
+    "title": "MSc",
+    "section": "",
+    "text": "What Is Kubernetes?\n\n\n\nTalk\n\nKubernetes\n\nCloud\n\n\n\nA student-led introduction to Kubernetes for beginners: from servers, VMs and containers to Pods, Deployments and GPU workloads.\n\n\n\n9 Oct 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "AHREUM (AMBER) LEE",
@@ -19,6 +26,13 @@
     "title": "AHREUM (AMBER) LEE",
     "section": "Projects",
     "text": "Projects\n\n\nAI Competition Platform\nBuilt and operated a Kubernetes/Kubeflow-based GPU AI competition platform\nKubernetes Kubeflow GPU Keycloak FastAPI MariaDB\n\n\nMetaOps Cloud Console\nOpenStack-based private cloud management and operations platform\nOpenStack CloudKitty OpenSearch Monitoring\n\n\nAIOps Platform\nAIOps system connecting an LLM Agent to existing infrastructure platforms\nLangGraph OpenWebUI Keycloak LLM Agent"
+  },
+  {
+    "objectID": "index.html#msc-notes-talks",
+    "href": "index.html#msc-notes-talks",
+    "title": "AHREUM (AMBER) LEE",
+    "section": "MSc — Notes & Talks",
+    "text": "MSc — Notes & Talks\n\n\nWhat Is Kubernetes?\nA beginner-friendly, student-led session — from servers, VMs and containers to Pods, Deployments and GPU workloads. Slides available to download.\nTalk Kubernetes Docker GPU\n\n\nAll MSc notes and talks →"
   },
   {
     "objectID": "index.html#earlier-work",
@@ -355,5 +369,33 @@
     "title": "About",
     "section": "Contact",
     "text": "Contact\n\nEmail: fmadkdl113@gmail.com\nGitHub: github.com/ahreumlee-dev\nLinkedIn: linkedin.com/in/ahreum-lee-012a58249"
+  },
+  {
+    "objectID": "msc/kubernetes-session/index.html",
+    "href": "msc/kubernetes-session/index.html",
+    "title": "What Is Kubernetes?",
+    "section": "",
+    "text": "Format\nStudent-led session\n\n\nAudience\nBeginners with no prior cloud or Kubernetes experience\n\n\nSlides\n20 slides · PDF"
+  },
+  {
+    "objectID": "msc/kubernetes-session/index.html#why-i-gave-this-session",
+    "href": "msc/kubernetes-session/index.html#why-i-gave-this-session",
+    "title": "What Is Kubernetes?",
+    "section": "Why I gave this session",
+    "text": "Why I gave this session\nBefore starting my MSc, I worked as a platform engineer running services on Kubernetes. It took me a long time to understand what Kubernetes actually is, because most introductions start with YAML and jargon (Pods, Nodes, Deployments) before explaining the problem it solves.\nThis session tries the opposite order. It starts from a question every beginner has met: “I built an app — how do I share it with a friend?” It then builds up, one problem at a time, to why a tool like Kubernetes exists."
+  },
+  {
+    "objectID": "msc/kubernetes-session/index.html#what-the-session-covers",
+    "href": "msc/kubernetes-session/index.html#what-the-session-covers",
+    "title": "What Is Kubernetes?",
+    "section": "What the session covers",
+    "text": "What the session covers\n1. Why Kubernetes exists\n\n“Can you share the link?” — why localhost:8080 only works on your own machine\nA server is just a computer: CPU/GPU, memory, storage, network\nVirtual machines, and why being able to add or remove them matters (normal day vs Black Friday)\n“It works on my computer!” — packaging an app with Docker: write the app → build an image → run a container\n\n2. Understanding Kubernetes\n\nHundreds of containers… now what? Where should they run, what if one crashes, what if demand grows, and who gets which resources?\nCore concepts: Cluster, Node, Pod, Container, Deployment\nFrom configuration to running containers: a minimal Deployment YAML (replicas: 3, CPU/memory requests) and how Kubernetes places the Pods on Nodes\nThe four things Kubernetes handles for you: placement, recovery, scaling, resources\n\n3. Kubernetes in practice\n\nGPUs are expensive. Using GCP prices, the same VM costs about 2.8× more per hour with a single NVIDIA T4 attached. Sharing GPUs efficiently is a scheduling problem.\nA university portal on Kubernetes. Authentication, a learning platform, a library service, and a GPU lab run in one cluster. Learning-platform Pods scale up at an assignment deadline while GPU jobs stay on the GPU node.\n\n\n\n\n\n\n\nWhat is Kubernetes?\n\n\n\n\n\n\n\nFrom configuration to running containers\n\n\n\n\n\n\n\nRunning a university portal with Kubernetes\n\n\n\n\n\n\n\n\n\n\n\nTipThe one-sentence takeaway\n\n\n\nKubernetes is a system that manages your containers across multiple machines and keeps your applications running the way you want."
+  },
+  {
+    "objectID": "msc/kubernetes-session/index.html#design-choices",
+    "href": "msc/kubernetes-session/index.html#design-choices",
+    "title": "What Is Kubernetes?",
+    "section": "Design choices",
+    "text": "Design choices\n\nProblem first, terms second. Each concept is introduced only once the audience has felt the problem it solves.\nA familiar example. Everyone in the room knows a university portal and the rush before an assignment deadline.\nA data science angle. Linking Kubernetes to GPU cost makes it relevant to students who will train and serve models on shared GPU clusters."
   }
 ]

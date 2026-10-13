@@ -1,0 +1,75 @@
+---
+title: "What Is Kubernetes?"
+subtitle: "A beginner-friendly, student-led session — and why it matters in the AI era"
+date: 2026-10-09
+categories: [Talk, Kubernetes, Cloud]
+description: "A student-led introduction to Kubernetes for beginners: from servers, VMs and containers to Pods, Deployments and GPU workloads."
+image: cover.jpg
+resources:
+  - kubernetes-for-beginners-ahreum-lee.pdf
+toc: true
+---
+
+::: {.project-meta}
+| | |
+|---|---|
+| **Format** | Student-led session |
+| **Audience** | Beginners with no prior cloud or Kubernetes experience |
+| **Slides** | 20 slides · PDF |
+:::
+
+```{=html}
+<a class="download-btn" href="kubernetes-for-beginners-ahreum-lee.pdf" download>
+  <span class="download-label">DOWNLOAD SLIDES</span>
+  <span class="download-meta">PDF · 15 MB</span>
+</a>
+<a class="view-link" href="kubernetes-for-beginners-ahreum-lee.pdf" target="_blank" rel="noopener">Open in browser →</a>
+```
+
+![](cover.jpg){fig-alt="Title slide: What is Kubernetes? Why does it matter in the AI era?"}
+
+## Why I gave this session
+
+Before starting my MSc, I worked as a platform engineer running services on Kubernetes. It took me a long time to understand what Kubernetes actually *is*, because most introductions start with YAML and jargon (Pods, Nodes, Deployments) before explaining the problem it solves.
+
+This session tries the opposite order. It starts from a question every beginner has met: *"I built an app — how do I share it with a friend?"* It then builds up, one problem at a time, to why a tool like Kubernetes exists.
+
+## What the session covers
+
+**1. Why Kubernetes exists**
+
+- *"Can you share the link?"* — why `localhost:8080` only works on your own machine
+- A server is just a computer: CPU/GPU, memory, storage, network
+- Virtual machines, and why being able to add or remove them matters (normal day vs Black Friday)
+- *"It works on my computer!"* — packaging an app with **Docker**: write the app → build an image → run a container
+
+**2. Understanding Kubernetes**
+
+- *Hundreds of containers… now what?* Where should they run, what if one crashes, what if demand grows, and who gets which resources?
+- Core concepts: **Cluster**, **Node**, **Pod**, **Container**, **Deployment**
+- From configuration to running containers: a minimal Deployment YAML (`replicas: 3`, CPU/memory requests) and how Kubernetes places the Pods on Nodes
+- The four things Kubernetes handles for you: **placement, recovery, scaling, resources**
+
+**3. Kubernetes in practice**
+
+- **GPUs are expensive.** Using GCP prices, the same VM costs about 2.8× more per hour with a single NVIDIA T4 attached. Sharing GPUs efficiently is a scheduling problem.
+- **A university portal on Kubernetes.** Authentication, a learning platform, a library service, and a GPU lab run in one cluster. Learning-platform Pods scale up at an assignment deadline while GPU jobs stay on the GPU node.
+
+::: {layout-ncol=3}
+![What is Kubernetes?](slide-13.jpg)
+
+![From configuration to running containers](slide-15.jpg)
+
+![Running a university portal with Kubernetes](slide-18.jpg)
+:::
+
+::: {.callout-tip}
+## The one-sentence takeaway
+Kubernetes is a system that manages your containers across multiple machines and keeps your applications running the way you want.
+:::
+
+## Design choices
+
+- **Problem first, terms second.** Each concept is introduced only once the audience has felt the problem it solves.
+- **A familiar example.** Everyone in the room knows a university portal and the rush before an assignment deadline.
+- **A data science angle.** Linking Kubernetes to **GPU cost** makes it relevant to students who will train and serve models on shared GPU clusters.

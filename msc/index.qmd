@@ -1,0 +1,14 @@
+---
+title: "MSc"
+subtitle: "Notes, projects and talks from my MSc Data Science at the University of Bath"
+toc: false
+listing:
+  contents: "*/index.qmd"
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  categories: true
+  image-height: 200px
+  fields: [image, date, title, description, categories]
+  date-format: "D MMM YYYY"
+---

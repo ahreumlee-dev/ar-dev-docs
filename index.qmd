@@ -67,6 +67,24 @@ AIOps system connecting an LLM Agent to existing infrastructure platforms
 
 :::
 
+## MSc — Notes & Talks
+
+::: {.card-grid}
+
+::: {.project-card}
+### [What Is Kubernetes?](msc/kubernetes-session/index.qmd)
+A beginner-friendly, student-led session — from servers, VMs and containers to Pods, Deployments and GPU workloads. Slides available to download.
+
+<span class="keyword-tag">Talk</span>
+<span class="keyword-tag">Kubernetes</span>
+<span class="keyword-tag">Docker</span>
+<span class="keyword-tag">GPU</span>
+:::
+
+:::
+
+[All MSc notes and talks →](msc/index.qmd){.more-link}
+
 ## Earlier Work
 
 ::: {.card-grid .secondary}

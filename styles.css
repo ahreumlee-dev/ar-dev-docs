@@ -332,3 +332,124 @@ div.callout .callout-header {
     padding: 2rem 1.4rem 1.8rem;
   }
 }
+
+/* ---------- Download button (MSc talks) ---------- */
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--navy);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  padding: 0.75rem 1.2rem;
+  border-bottom: 3px solid var(--orange);
+  margin: 0.4rem 1rem 1.2rem 0;
+  transition: background 0.15s ease;
+}
+
+.download-btn:hover {
+  background: #0B1A33;
+  color: #ffffff !important;
+}
+
+.download-btn .download-label {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.download-btn .download-label::before {
+  content: "↓ ";
+  color: var(--orange-light);
+}
+
+.download-btn .download-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #C9D1DE;
+}
+
+.view-link {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.more-link {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Listing pages (MSc) ---------- */
+
+.quarto-listing .card,
+.quarto-grid-item {
+  border: 1px solid var(--line) !important;
+  border-top: 4px solid var(--navy) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quarto-grid-item:hover {
+  border-top-color: var(--orange) !important;
+  box-shadow: 0 10px 24px rgba(11, 26, 51, 0.08) !important;
+}
+
+.quarto-grid-item .card-img-top,
+.quarto-grid-item img {
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.quarto-grid-item .card-title {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.quarto-grid-item .listing-date,
+.quarto-grid-item .card-other-values {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+
+.quarto-listing-category .category,
+.quarto-grid-item .listing-categories .listing-category,
+.quarto-title-meta-contents .quarto-category,
+.quarto-categories .quarto-category {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  border: 1px solid var(--navy) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: var(--navy) !important;
+  text-transform: none;
+  opacity: 1;
+}
+
+.quarto-listing-category-title,
+#quarto-margin-sidebar .quarto-listing-category-title {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+.quarto-listing-category .category.active {
+  color: var(--orange-text) !important;
+  font-weight: 600;
+}
+
+.quarto-listing-category .category {
+  display: inline-block !important;
+  width: auto !important;
+  padding: 0.12rem 0.5rem !important;
+  margin: 0 0.3rem 0.4rem 0;
+  cursor: pointer;
+}
