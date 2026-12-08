@@ -453,3 +453,7 @@ div.callout .callout-header {
   margin: 0 0.3rem 0.4rem 0;
   cursor: pointer;
 }
+
+.download-btn .download-label.link-label::before {
+  content: "↗ ";
+}

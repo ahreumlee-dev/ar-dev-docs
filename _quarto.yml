@@ -22,6 +22,8 @@ website:
             text: MetaOps Cloud Console
           - href: projects/aiops.qmd
             text: AIOps Platform
+          - href: projects/tiny-nature-club.qmd
+            text: Tiny Nature Club (Hackathon)
           - text: "---"
           - text: "Earlier Work"
           - href: projects/tag-a-trip.qmd
