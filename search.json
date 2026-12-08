@@ -25,7 +25,7 @@
     "href": "index.html#projects",
     "title": "AHREUM (AMBER) LEE",
     "section": "Projects",
-    "text": "Projects\n\n\nAI Competition Platform\nBuilt and operated a Kubernetes/Kubeflow-based GPU AI competition platform\nKubernetes Kubeflow GPU Keycloak FastAPI MariaDB\n\n\nMetaOps Cloud Console\nOpenStack-based private cloud management and operations platform\nOpenStack CloudKitty OpenSearch Monitoring\n\n\nAIOps Platform\nAIOps system connecting an LLM Agent to existing infrastructure platforms\nLangGraph OpenWebUI Keycloak LLM Agent"
+    "text": "Projects\n\n\nAI Competition Platform\nBuilt and operated a Kubernetes/Kubeflow-based GPU AI competition platform\nKubernetes Kubeflow GPU Keycloak FastAPI MariaDB\n\n\nMetaOps Cloud Console\nOpenStack-based private cloud management and operations platform\nOpenStack CloudKitty OpenSearch Monitoring\n\n\nAIOps Platform\nAIOps system connecting an LLM Agent to existing infrastructure platforms\nLangGraph OpenWebUI Keycloak LLM Agent\n\n\nTiny Nature Club\nWellness Hackathon — a gamified app that gets people off their phones and outdoors, with zero-shot photo validation. Team leader · ranked 13th of 39 teams\nReact FastAPI MobileCLIP2 Google Maps Cloudflare"
   },
   {
     "objectID": "index.html#msc-notes-talks",
@@ -140,6 +140,62 @@
     "text": "6. What I Learned\n\nExperience gradually evolving a Slack-based single tool-calling bot into a LangGraph-based multi-agent structure\nExperience designing an architecture where OpenWebUI serves as an MCP Host/Client\nExperience connecting a log pipeline (Snort → Filebeat → Logstash → OpenSearch) with LLM querying\nExperience designing a way to integrate multiple MCP servers into a manageable form (dynamic registry, management UI)\nHow directly existing infrastructure operations knowledge translates into LLM Agent design"
   },
   {
+    "objectID": "projects/bootcamp.html",
+    "href": "projects/bootcamp.html",
+    "title": "Data Science Bootcamp",
+    "section": "",
+    "text": "Provider\nHyperionDev (UK)\n\n\nPeriod\n2023\n\n\nTopics\nPython · pandas · seaborn / Matplotlib · scikit-learn · spaCy · Django\n\n\nCode\ngithub.com/ahreumlee-dev/Boot-camp-tasks"
+  },
+  {
+    "objectID": "projects/bootcamp.html#overview",
+    "href": "projects/bootcamp.html#overview",
+    "title": "Data Science Bootcamp",
+    "section": "1. Overview",
+    "text": "1. Overview\nIn 2023 I completed HyperionDev’s Data Science Bootcamp, a structured introduction to data science. It covered the path from Python fundamentals to exploratory analysis, a first regression model, and natural language processing.\nAll task code is in the repository linked above. This page summarises what each part covered."
+  },
+  {
+    "objectID": "projects/bootcamp.html#python-fundamentals",
+    "href": "projects/bootcamp.html#python-fundamentals",
+    "title": "Data Science Bootcamp",
+    "section": "2. Python Fundamentals",
+    "text": "2. Python Fundamentals\nShort programs covering control flow, functions, string handling, file I/O, and 2D lists:\n\nFinance calculators — investment (simple / compound interest) and home-loan repayment calculators\nHoliday cost calculator — functions composing hotel, flight, and car-rental costs\nMinesweeper counter — computes the number of adjacent mines for each cell of a grid, using padded edges and 8-direction offsets\nString and file tasks — text manipulation, regex basics, and reading and writing files"
+  },
+  {
+    "objectID": "projects/bootcamp.html#data-analysis-with-pandas",
+    "href": "projects/bootcamp.html#data-analysis-with-pandas",
+    "title": "Data Science Bootcamp",
+    "section": "3. Data Analysis with pandas",
+    "text": "3. Data Analysis with pandas\nExploratory analysis on tabular datasets with pandas:\n\nGrouped aggregations (e.g. average income by demographic group; average balance for married vs single customers)\nFiltering, selecting, and summarising columns (min/max, counts by category)\nWorking with built-in datasets such as Iris through seaborn\n\ndf = pd.read_csv(\"balance.txt\", delim_whitespace=True)\n\ndf.groupby(\"Ethnicity\")[\"Income\"].mean()\ndf[df.Married == \"Yes\"][\"Balance\"].mean()"
+  },
+  {
+    "objectID": "projects/bootcamp.html#first-machine-learning-model-linear-regression",
+    "href": "projects/bootcamp.html#first-machine-learning-model-linear-regression",
+    "title": "Data Science Bootcamp",
+    "section": "4. First Machine Learning Model — Linear Regression",
+    "text": "4. First Machine Learning Model — Linear Regression\nUsing a medical insurance dataset, I explored the relationship between age and insurance charges, then fitted a simple linear regression with scikit-learn and plotted the best-fit line over the data.\nlin_model = LinearRegression()\nX = df[\"age\"].values.reshape(-1, 1)\ny = df[\"charges\"].values\n\nlin_model.fit(X, y)\ny_pred = lin_model.predict(X)\n\nsns.scatterplot(data=df, x=\"age\", y=\"charges\")\nplt.plot(X, y_pred, color=\"r\")"
+  },
+  {
+    "objectID": "projects/bootcamp.html#natural-language-processing-with-spacy",
+    "href": "projects/bootcamp.html#natural-language-processing-with-spacy",
+    "title": "Data Science Bootcamp",
+    "section": "5. Natural Language Processing with spaCy",
+    "text": "5. Natural Language Processing with spaCy\n\nSemantic similarity\nI compared word similarities using two spaCy English models: en_core_web_md (which includes word vectors) and en_core_web_sm (which does not).\n\n\n\nPair\nmd model\nsm model\n\n\n\n\ncat – monkey\n0.59\n0.68\n\n\nmonkey – banana\n0.40\n0.73\n\n\nbanana – cat\n0.22\n0.68\n\n\nsong – singer\n0.62\n0.79\n\n\nsinger – parrot\n0.03\n0.23\n\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nThe md model ranks pairs the way a person would: cat–monkey (both animals) scores well above banana–cat. The sm model has no real word vectors, so its similarities are much flatter and less meaningful. banana–cat scores almost the same as cat–monkey. The model you choose matters as much as the method you use.\n\n\n\n\nGarden-path sentences\nI ran tokenisation and named-entity recognition over garden-path sentences such as “The cotton clothing is made of grows in Mississippi”. These sentences are hard for people to parse at first reading, and the task tested how a statistical parser handles them."
+  },
+  {
+    "objectID": "projects/bootcamp.html#web-basics",
+    "href": "projects/bootcamp.html#web-basics",
+    "title": "Data Science Bootcamp",
+    "section": "6. Web Basics",
+    "text": "6. Web Basics\n\nAn introduction to Django project structure (project setup, settings, URL routing, admin)"
+  },
+  {
+    "objectID": "projects/bootcamp.html#what-it-gave-me",
+    "href": "projects/bootcamp.html#what-it-gave-me",
+    "title": "Data Science Bootcamp",
+    "section": "7. What It Gave Me",
+    "text": "7. What It Gave Me\n\nA first, hands-on foundation in the Python data stack (pandas, seaborn, scikit-learn)\nA habit of checking whether a result makes sense, not just whether the code runs, as in the spaCy model comparison\nThe starting point for moving from platform engineering toward data science, which I am now continuing with an MSc in Data Science at the University of Bath"
+  },
+  {
     "objectID": "projects/metaops.html",
     "href": "projects/metaops.html",
     "title": "MetaOps Cloud Console",
@@ -203,60 +259,53 @@
     "text": "8. What I Learned\n\nHands-on understanding of private cloud architecture and the OpenStack resource model\nThe cloud resource lifecycle (request → approval → provisioning → usage → billing)\nExperience integrating a CloudKitty-based billing system\nExperience building a monitoring pipeline (Prometheus/Ceilometer/Grafana)\nLong-term experience operating a platform that evolved across multiple stages (monitoring → console improvements → resource management → backup)"
   },
   {
-    "objectID": "projects/bootcamp.html",
-    "href": "projects/bootcamp.html",
-    "title": "Data Science Bootcamp",
+    "objectID": "projects/tiny-nature-club.html",
+    "href": "projects/tiny-nature-club.html",
+    "title": "Tiny Nature Club",
     "section": "",
-    "text": "Provider\nHyperionDev (UK)\n\n\nPeriod\n2023\n\n\nTopics\nPython · pandas · seaborn / Matplotlib · scikit-learn · spaCy · Django\n\n\nCode\ngithub.com/ahreumlee-dev/Boot-camp-tasks"
+    "text": "Role\nTeam Leader · Product, Full-stack Integration, Cloud Deployment\n\n\nEvent\nWellness Hackathon (one day, team of four)\n\n\nPeriod\nDecember 2026\n\n\nResult\nRanked 13th of 39 teams (top 33%)\n\n\nStack\nReact · TypeScript · FastAPI · Python · SQLite · PyTorch · MobileCLIP2 · Google Maps API · Cloudflare · Render"
   },
   {
-    "objectID": "projects/bootcamp.html#overview",
-    "href": "projects/bootcamp.html#overview",
-    "title": "Data Science Bootcamp",
+    "objectID": "projects/tiny-nature-club.html#overview",
+    "href": "projects/tiny-nature-club.html#overview",
+    "title": "Tiny Nature Club",
     "section": "1. Overview",
-    "text": "1. Overview\nIn 2023 I completed HyperionDev’s Data Science Bootcamp, a structured introduction to data science. It covered the path from Python fundamentals to exploratory analysis, a first regression model, and natural language processing.\nAll task code is in the repository linked above. This page summarises what each part covered."
+    "text": "1. Overview\nTiny Nature Club is a gamified wellness platform designed to reduce screen time and encourage outdoor activity through daily nature-based challenges, photo sharing, and collectible character rewards.\nWe built it as a team of four during a one-day hackathon. Each day the user gets one small outdoor quest, such as “Capture today’s sky” or “Photograph the same tree you recorded earlier”. The quest is locked for 24 hours. The user takes a fresh photo in the app’s own camera, answers a one-line journal prompt, and shares the result with approved friends only. Streaks earn tokens that dress up a pixel-art companion.\nThe design is deliberately the opposite of a social feed: no public feed and no endless scroll. The app is meant to be opened briefly, then put away.\n\n\n\n\n\n\nNoteMy Role\n\n\n\nAs team leader, I worked across the whole product rather than one layer:\n\nProduct development: shaping the daily-quest loop and keeping the scope achievable within one day\nFull-stack integration: connecting the React frontend to the FastAPI backend (accounts, cloud save, places, photo check)\nCloud deployment: shipping the frontend on Cloudflare and the API on Render so the team could demo a live URL on their phones"
   },
   {
-    "objectID": "projects/bootcamp.html#python-fundamentals",
-    "href": "projects/bootcamp.html#python-fundamentals",
-    "title": "Data Science Bootcamp",
-    "section": "2. Python Fundamentals",
-    "text": "2. Python Fundamentals\nShort programs covering control flow, functions, string handling, file I/O, and 2D lists:\n\nFinance calculators — investment (simple / compound interest) and home-loan repayment calculators\nHoliday cost calculator — functions composing hotel, flight, and car-rental costs\nMinesweeper counter — computes the number of adjacent mines for each cell of a grid, using padded edges and 8-direction offsets\nString and file tasks — text manipulation, regex basics, and reading and writing files"
+    "objectID": "projects/tiny-nature-club.html#how-it-works",
+    "href": "projects/tiny-nature-club.html#how-it-works",
+    "title": "Tiny Nature Club",
+    "section": "2. How It Works",
+    "text": "2. How It Works\nPick a category (Nature · Sky · Pets · Friends · Movement · Location)\n→ one quest, locked for 24 hours\n→ take a photo in the in-app camera (no gallery upload)\n→ AI photo check: does it fit the prompt? was it taken outdoors?\n→ one-line journal entry + minutes spent outside\n→ share with approved friends · earn streak tokens · dress up your companion\n\n\n\n\n\n\n\nFeature\nWhat it does\n\n\n\n\nDaily quest\nOne prompt per 24 hours, with a “Surprise me” option\n\n\nLocation quests\nChoose a distance and walk time; the app finds a real public place nearby and shows it on a pixel-art map with walking directions\n\n\nPhoto check\nZero-shot classification checks the photo against the quest (details below)\n\n\nJournal\nNotebook, tree memories, and gratitude entries, with weekly stats\n\n\nCompanion\nStreak tokens buy outfits in a shop; milestones unlock new items\n\n\nFriends\nPrivate sharing with approved friends: likes and comments, no public feed"
   },
   {
-    "objectID": "projects/bootcamp.html#data-analysis-with-pandas",
-    "href": "projects/bootcamp.html#data-analysis-with-pandas",
-    "title": "Data Science Bootcamp",
-    "section": "3. Data Analysis with pandas",
-    "text": "3. Data Analysis with pandas\nExploratory analysis on tabular datasets with pandas:\n\nGrouped aggregations (e.g. average income by demographic group; average balance for married vs single customers)\nFiltering, selecting, and summarising columns (min/max, counts by category)\nWorking with built-in datasets such as Iris through seaborn\n\ndf = pd.read_csv(\"balance.txt\", delim_whitespace=True)\n\ndf.groupby(\"Ethnicity\")[\"Income\"].mean()\ndf[df.Married == \"Yes\"][\"Balance\"].mean()"
+    "objectID": "projects/tiny-nature-club.html#architecture",
+    "href": "projects/tiny-nature-club.html#architecture",
+    "title": "Tiny Nature Club",
+    "section": "3. Architecture",
+    "text": "3. Architecture\n\n\n\n\n\n\n\nLayer\nTechnology\n\n\n\n\nFrontend\nReact + TypeScript (Vite), mobile-first, retro pixel UI · hosted on Cloudflare\n\n\nBackend\nFastAPI (Python) · hosted on Render\n\n\nData\nSQLite: accounts, streaks, closet, journal, photos\n\n\nMaps\nGoogle Places API (New) for nearby public places, Maps Static API for the restyled map\n\n\nML\nPyTorch + MobileCLIP2-S0 via open_clip, running on the server’s CPU\n\n\n\nTwo choices kept the demo robust:\n\nThe frontend works without the backend. If the API is unreachable, the app falls back to local storage, demo places and a drawn map, so a failing dependency never takes the demo down.\nThe Google API key stays on the server. The browser never sees it, and the key is restricted to the two Maps APIs it needs."
   },
   {
-    "objectID": "projects/bootcamp.html#first-machine-learning-model-linear-regression",
-    "href": "projects/bootcamp.html#first-machine-learning-model-linear-regression",
-    "title": "Data Science Bootcamp",
-    "section": "4. First Machine Learning Model — Linear Regression",
-    "text": "4. First Machine Learning Model — Linear Regression\nUsing a medical insurance dataset, I explored the relationship between age and insurance charges, then fitted a simple linear regression with scikit-learn and plotted the best-fit line over the data.\nlin_model = LinearRegression()\nX = df[\"age\"].values.reshape(-1, 1)\ny = df[\"charges\"].values\n\nlin_model.fit(X, y)\ny_pred = lin_model.predict(X)\n\nsns.scatterplot(data=df, x=\"age\", y=\"charges\")\nplt.plot(X, y_pred, color=\"r\")"
+    "objectID": "projects/tiny-nature-club.html#ai-photo-check-zero-shot-with-mobileclip2",
+    "href": "projects/tiny-nature-club.html#ai-photo-check-zero-shot-with-mobileclip2",
+    "title": "Tiny Nature Club",
+    "section": "4. AI Photo Check — Zero-shot with MobileCLIP2",
+    "text": "4. AI Photo Check — Zero-shot with MobileCLIP2\nThe photo check answers two questions with no training data at all: does the photo match the prompt, and was it taken outdoors?\nIt uses CLIP-style zero-shot classification. The photo and a set of text descriptions are embedded into the same space. A softmax over their similarities then shows which descriptions fit the photo best.\nlabels = targets + distractors + NEGATIVES\nimage_emb = model.encode_image(preprocess(img).unsqueeze(0))\nimage_emb = image_emb / image_emb.norm(dim=-1, keepdim=True)\n\nprobs = (logit_scale * image_emb @ text_emb(labels).T).softmax(-1)[0]\nmatch = probs[: len(targets)].sum()      # P(photo fits the quest)\nThe tricky part was choosing the labels, not the model:\n\nTargets describe the quest, e.g. “a photo of the sky”, “a photo of clouds”.\nNegatives catch common ways of gaming it: “a photo of a room indoors”, “a screenshot of a phone or computer screen”, “a photo of food on a plate”, “a dark blurry photo”.\nDistractors are category-aware. Outdoor scenery categories overlap: a tree photo shows sky, and a walk passes trees. So nature, sky, movement and location don’t compete against each other. Pets and people are distinct enough to act as distractors.\nA separate three-way check (outdoors / indoors / screenshot) estimates whether the photo was taken outside.\n\nThe match score maps to a soft verdict: likely (≥ 0.5), possible (≥ 0.15) or unlikely. Because zero-shot models can be wrong, the result is shown as a suggestion and never blocks posting. A wellness app shouldn’t punish someone who did go outside.\n\n\n\n\n\n\nTipWhy MobileCLIP2\n\n\n\nMobileCLIP2-S0 is small enough to run on a CPU-only server (about 300 MB, around 10 seconds to load), and it needs no labelled data. That made it workable for a one-day build. The model loads in a background thread, and the app returns a demo answer until it is ready, so startup never blocks the API."
   },
   {
-    "objectID": "projects/bootcamp.html#natural-language-processing-with-spacy",
-    "href": "projects/bootcamp.html#natural-language-processing-with-spacy",
-    "title": "Data Science Bootcamp",
-    "section": "5. Natural Language Processing with spaCy",
-    "text": "5. Natural Language Processing with spaCy\n\nSemantic similarity\nI compared word similarities using two spaCy English models: en_core_web_md (which includes word vectors) and en_core_web_sm (which does not).\n\n\n\nPair\nmd model\nsm model\n\n\n\n\ncat – monkey\n0.59\n0.68\n\n\nmonkey – banana\n0.40\n0.73\n\n\nbanana – cat\n0.22\n0.68\n\n\nsong – singer\n0.62\n0.79\n\n\nsinger – parrot\n0.03\n0.23\n\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nThe md model ranks pairs the way a person would: cat–monkey (both animals) scores well above banana–cat. The sm model has no real word vectors, so its similarities are much flatter and less meaningful. banana–cat scores almost the same as cat–monkey. The model you choose matters as much as the method you use.\n\n\n\n\nGarden-path sentences\nI ran tokenisation and named-entity recognition over garden-path sentences such as “The cotton clothing is made of grows in Mississippi”. These sentences are hard for people to parse at first reading, and the task tested how a statistical parser handles them."
+    "objectID": "projects/tiny-nature-club.html#privacy-safety",
+    "href": "projects/tiny-nature-club.html#privacy-safety",
+    "title": "Tiny Nature Club",
+    "section": "5. Privacy & Safety",
+    "text": "5. Privacy & Safety\nFor a photo-sharing app, a few safeguards were built in from the start:\n\nNo public feed: posts go to approved friends only\nLocation data stripped: uploaded photos are re-encoded on the server, which removes GPS metadata\nRate limiting on the photo-check endpoint and upload size limits (4 MB)\nPasswords hashed with scrypt; sessions use bearer tokens\nLicences checked: MobileCLIP2 weights are research-licensed, so the model can be switched off (or swapped) before any commercial launch"
   },
   {
-    "objectID": "projects/bootcamp.html#web-basics",
-    "href": "projects/bootcamp.html#web-basics",
-    "title": "Data Science Bootcamp",
-    "section": "6. Web Basics",
-    "text": "6. Web Basics\n\nAn introduction to Django project structure (project setup, settings, URL routing, admin)"
-  },
-  {
-    "objectID": "projects/bootcamp.html#what-it-gave-me",
-    "href": "projects/bootcamp.html#what-it-gave-me",
-    "title": "Data Science Bootcamp",
-    "section": "7. What It Gave Me",
-    "text": "7. What It Gave Me\n\nA first, hands-on foundation in the Python data stack (pandas, seaborn, scikit-learn)\nA habit of checking whether a result makes sense, not just whether the code runs, as in the spaCy model comparison\nThe starting point for moving from platform engineering toward data science, which I am now continuing with an MSc in Data Science at the University of Bath"
+    "objectID": "projects/tiny-nature-club.html#what-i-learned",
+    "href": "projects/tiny-nature-club.html#what-i-learned",
+    "title": "Tiny Nature Club",
+    "section": "6. What I Learned",
+    "text": "6. What I Learned\n\nScope is the main decision in a one-day build. Giving every external dependency (API, model, maps) a fallback keeps the core loop usable even when one of them fails.\nZero-shot ML is mostly prompt design. Label wording, negatives and category-aware distractors mattered more than the model itself.\nML in a wellness product should be gentle. A confidence score works better as a nudge than as a gate.\nLeading a small team meant switching between product, integration and deployment throughout the day, and keeping everyone working towards one demo."
   },
   {
     "objectID": "projects/ai-competition.html",
