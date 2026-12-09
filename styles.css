@@ -10,12 +10,17 @@
   --slate: #4A5872;
   --line: #D9DEE7;
   --paper: #F6F7F9;
+  --ink: #13294B;          /* headings, tag text, borders that use the brand navy */
+  --card: #ffffff;         /* card and tag backgrounds */
+  --text: #1B2433;
+  --text-2: #344157;
+  --shadow: var(--shadow);
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 body {
   line-height: 1.65;
-  color: #1B2433;
+  color: var(--text);
 }
 
 /* ---------- Hero (home page) — the card's front side ---------- */
@@ -180,9 +185,9 @@ body {
   font-family: var(--mono);
   font-size: 0.74rem;
   font-weight: 500;
-  background: #ffffff;
-  color: var(--navy);
-  border: 1px solid var(--navy);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
   border-radius: 0;
   padding: 0.12rem 0.5rem;
   margin: 0 0.3rem 0.35rem 0;
@@ -199,16 +204,16 @@ body {
 
 .project-card {
   border: 1px solid var(--line);
-  border-top: 4px solid var(--navy);
+  border-top: 4px solid var(--ink);
   border-radius: 0;
   padding: 1.3rem 1.3rem 1rem;
-  background: #ffffff;
+  background: var(--card);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .project-card:hover {
   border-top-color: var(--orange);
-  box-shadow: 0 10px 24px rgba(11, 26, 51, 0.08);
+  box-shadow: 0 10px 24px var(--shadow);
 }
 
 .project-card h3 {
@@ -222,7 +227,7 @@ body {
 }
 
 .project-card h3 a {
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -231,7 +236,7 @@ body {
 }
 
 .project-card p {
-  color: #344157;
+  color: var(--text-2);
 }
 
 /* Earlier-work cards sit one step quieter */
@@ -271,7 +276,7 @@ table thead th {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--orange-text);
-  border-bottom: 2px solid var(--navy) !important;
+  border-bottom: 2px solid var(--ink) !important;
 }
 
 /* ---------- Code ---------- */
@@ -294,7 +299,7 @@ div.callout {
 
 div.callout-note.callout-style-default,
 div.callout-important.callout-style-default {
-  border-left-color: var(--navy);
+  border-left-color: var(--ink);
 }
 
 div.callout-tip.callout-style-default {
@@ -321,8 +326,8 @@ div.callout .callout-header {
 .mermaid .node rect,
 .mermaid .node polygon,
 .mermaid .node path {
-  fill: #ffffff !important;
-  stroke: var(--navy) !important;
+  fill: var(--card) !important;
+  stroke: var(--ink) !important;
 }
 
 /* ---------- Small screens ---------- */
@@ -388,7 +393,7 @@ div.callout .callout-header {
 .quarto-listing .card,
 .quarto-grid-item {
   border: 1px solid var(--line) !important;
-  border-top: 4px solid var(--navy) !important;
+  border-top: 4px solid var(--ink) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -396,7 +401,7 @@ div.callout .callout-header {
 
 .quarto-grid-item:hover {
   border-top-color: var(--orange) !important;
-  box-shadow: 0 10px 24px rgba(11, 26, 51, 0.08) !important;
+  box-shadow: 0 10px 24px var(--shadow) !important;
 }
 
 .quarto-grid-item .card-img-top,
@@ -407,7 +412,7 @@ div.callout .callout-header {
 
 .quarto-grid-item .card-title {
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .quarto-grid-item .listing-date,
@@ -423,10 +428,10 @@ div.callout .callout-header {
 .quarto-categories .quarto-category {
   font-family: var(--mono);
   font-size: 0.72rem;
-  border: 1px solid var(--navy) !important;
+  border: 1px solid var(--ink) !important;
   border-radius: 0 !important;
-  background: #ffffff !important;
-  color: var(--navy) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
   text-transform: none;
   opacity: 1;
 }
@@ -457,3 +462,50 @@ div.callout .callout-header {
 .download-btn .download-label.link-label::before {
   content: "↗ ";
 }
+
+/* ---------- Current Focus (home page) ---------- */
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin: 1.2rem 0 1.5rem;
+}
+
+.focus-item {
+  border-left: 3px solid var(--line);
+  padding: 0.2rem 0 0.2rem 1rem;
+}
+
+.focus-item h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.focus-item p {
+  color: var(--text-2);
+  margin-bottom: 0;
+}
+
+.focus-status {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+}
+
+.focus-status.done {
+  color: var(--ink);
+}
+
+.focus-status.learning {
+  color: var(--orange-text);
+}
+
+.focus-item:has(.focus-status.learning) {
+  border-left-color: var(--orange);
+}
+
+/* Dark mode overrides live in custom-dark.scss (loaded only for the dark theme). */

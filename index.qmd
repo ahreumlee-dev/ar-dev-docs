@@ -8,117 +8,129 @@ toc: false
 <section class="hero">
   <div class="hero-tag"><span>MSc DATA SCIENCE · UNIVERSITY OF BATH</span></div>
   <h1>AHREUM <span class="amber">(AMBER)</span> LEE</h1>
-  <div class="hero-role">Former Platform &amp; Infrastructure Engineer</div>
-  <p>A record of building, operating, and troubleshooting across every layer of a platform — Kubernetes-based service deployment and operations, Kubeflow-based GPU Notebook environments, OpenStack-based private cloud management, Keycloak-based authentication integration, and LLM Agent-driven AIOps.</p>
+  <div class="hero-role">Software Engineer | Applied AI &amp; Machine Learning Systems</div>
+  <p>I am a software engineer with nearly three years of professional experience in backend development, cloud infrastructure and AI-enabled platforms, currently pursuing an MSc in Data Science at the University of Bath.</p>
+  <p>My focus is on building end-to-end AI systems by combining machine learning, statistical analysis, backend engineering and cloud-native deployment.</p>
   <div class="hero-fields">
     <div><div class="label">EMAIL</div><div class="value"><a href="mailto:fmadkdl113@gmail.com">fmadkdl113@gmail.com</a></div></div>
     <div><div class="label">GITHUB</div><div class="value"><a href="https://github.com/ahreumlee-dev">github.com/ahreumlee-dev</a></div></div>
     <div><div class="label">LINKEDIN</div><div class="value"><a href="https://www.linkedin.com/in/ahreum-lee-012a58249">in/ahreum-lee-012a58249</a></div></div>
-    <div><div class="label">BACKGROUND</div><div class="value">Data · Cloud · MLOps</div></div>
   </div>
 </section>
 ```
 
-## Focus Areas
+## Current Focus
 
-- Kubernetes-based service deployment and operations
-- Kubeflow-based GPU Notebook environment provisioning
-- OpenStack-based private cloud operations
-- Cloud billing / monitoring
-- Keycloak-based authentication integration
-- LLM / Agent-based AIOps
-- Production operations and troubleshooting
+::: {.focus-grid}
 
-## Projects
+::: {.focus-item}
+[PROFESSIONAL EXPERIENCE]{.focus-status .done}
+
+### Backend & Cloud Engineering
+Nearly three years building and operating production platforms: OpenStack cloud consoles, Kubernetes and Kubeflow GPU environments, Keycloak authentication, billing and monitoring.
+:::
+
+::: {.focus-item}
+[HANDS-ON PROJECTS]{.focus-status .done}
+
+### Applied AI Systems
+Connecting AI models to real software: an LLM agent prototype for infrastructure operations, and a hackathon app that validates photos with a zero-shot image model.
+:::
+
+::: {.focus-item}
+[IN PROGRESS · MSc]{.focus-status .learning}
+
+### ML & Statistical Foundations
+Building a stronger foundation in machine learning, deep learning, mathematics and statistical modelling through the MSc Data Science at the University of Bath.
+:::
+
+:::
+
+## Selected AI Projects
 
 ::: {.card-grid}
 
 ::: {.project-card}
-### [AI Competition Platform](projects/ai-competition.qmd)
-Built and operated a Kubernetes/Kubeflow-based GPU AI competition platform
-
-<span class="keyword-tag">Kubernetes</span>
-<span class="keyword-tag">Kubeflow</span>
-<span class="keyword-tag">GPU</span>
-<span class="keyword-tag">Keycloak</span>
-<span class="keyword-tag">FastAPI</span>
-<span class="keyword-tag">MariaDB</span>
-:::
-
-::: {.project-card}
-### [MetaOps Cloud Console](projects/metaops.qmd)
-OpenStack-based private cloud management and operations platform
-
-<span class="keyword-tag">OpenStack</span>
-<span class="keyword-tag">CloudKitty</span>
-<span class="keyword-tag">OpenSearch</span>
-<span class="keyword-tag">Monitoring</span>
-:::
-
-::: {.project-card}
 ### [AIOps Platform](projects/aiops.qmd)
-AIOps system connecting an LLM Agent to existing infrastructure platforms
+An LLM agent prototype for infrastructure operations, evolving from a Slack bot into a LangGraph multi-agent system with MCP servers, OpenWebUI and the OpenStack SDK
 
 <span class="keyword-tag">LangGraph</span>
+<span class="keyword-tag">MCP</span>
 <span class="keyword-tag">OpenWebUI</span>
-<span class="keyword-tag">Keycloak</span>
-<span class="keyword-tag">LLM Agent</span>
+<span class="keyword-tag">OpenStack SDK</span>
 :::
 
 ::: {.project-card}
 ### [Tiny Nature Club](projects/tiny-nature-club.qmd)
-Wellness Hackathon — a gamified app that gets people off their phones and outdoors, with zero-shot photo validation. Team leader · ranked 13th of 39 teams
+Wellness Hackathon (London) — a gamified app that encourages time outdoors, with zero-shot photo validation. Team leader · ranked 13th of 39 teams
 
 <span class="keyword-tag">React</span>
 <span class="keyword-tag">FastAPI</span>
 <span class="keyword-tag">MobileCLIP2</span>
-<span class="keyword-tag">Google Maps</span>
 <span class="keyword-tag">Cloudflare</span>
 :::
 
-:::
-
-## MSc — Notes & Talks
-
-::: {.card-grid}
-
 ::: {.project-card}
-### [What Is Kubernetes?](msc/kubernetes-session/index.qmd)
-A beginner-friendly, student-led session — from servers, VMs and containers to Pods, Deployments and GPU workloads. Slides available to download.
+### [Tag A Trip](projects/tag-a-trip.qmd)
+University capstone — a travel planning platform with a user-based collaborative filtering recommender, plus a critical retrospective on how to improve it
 
-<span class="keyword-tag">Talk</span>
-<span class="keyword-tag">Kubernetes</span>
-<span class="keyword-tag">Docker</span>
-<span class="keyword-tag">GPU</span>
+<span class="keyword-tag">Recommender Systems</span>
+<span class="keyword-tag">pandas</span>
+<span class="keyword-tag">scikit-learn</span>
+<span class="keyword-tag">React</span>
 :::
 
 :::
 
-[All MSc notes and talks →](msc/index.qmd){.more-link}
+## Engineering Experience
 
-## Earlier Work
+**Devstack — Cloud & AI Platform Engineer** (2023 – 2026). Built and operated platforms that support AI development and cloud workloads, across backend development, authentication, GPU workload operations, billing, monitoring and troubleshooting.
 
 ::: {.card-grid .secondary}
 
 ::: {.project-card}
-### [Tag A Trip](projects/tag-a-trip.qmd)
-University capstone — a travel planning and review-sharing platform. Led the team across planning, design, frontend, and AWS deployment
+### [AI Competition Platform](projects/ai-competition.qmd)
+Kubernetes and Kubeflow GPU environments for a joint KAIST–KASI AI competition, run twice in one month: 134 participants in 92 teams in the second run, with one GPU VM per finalist team
 
-<span class="keyword-tag">React</span>
-<span class="keyword-tag">Spring Boot</span>
-<span class="keyword-tag">Jenkins</span>
-<span class="keyword-tag">AWS</span>
-<span class="keyword-tag">Collaborative Filtering</span>
+<span class="keyword-tag">Kubernetes</span>
+<span class="keyword-tag">Kubeflow</span>
+<span class="keyword-tag">GCP</span>
+<span class="keyword-tag">Keycloak</span>
+:::
+
+::: {.project-card}
+### [MetaOps Cloud Console](projects/metaops.qmd)
+OpenStack private cloud console: resource approval workflows, credit-based billing, monitoring and backup
+
+<span class="keyword-tag">OpenStack</span>
+<span class="keyword-tag">CloudKitty</span>
+<span class="keyword-tag">Prometheus</span>
+<span class="keyword-tag">Adjutant</span>
+:::
+
+:::
+
+## Academic & Teaching
+
+::: {.card-grid .secondary}
+
+::: {.project-card}
+### [What Is Kubernetes?](msc/kubernetes-session/index.qmd)
+A beginner-friendly, student-led session, from servers and containers to Pods, Deployments and GPU workloads. Slides available to download.
+
+<span class="keyword-tag">Teaching</span>
+<span class="keyword-tag">Kubernetes</span>
 :::
 
 ::: {.project-card}
 ### [Data Science Bootcamp](projects/bootcamp.qmd)
-HyperionDev (UK) — Python, pandas, linear regression, and NLP with spaCy
+HyperionDev (UK, 2023): Python, pandas, linear regression and NLP with spaCy
 
 <span class="keyword-tag">Python</span>
-<span class="keyword-tag">pandas</span>
 <span class="keyword-tag">scikit-learn</span>
 <span class="keyword-tag">spaCy</span>
 :::
 
 :::
+
+[All academic activities →](msc/index.qmd){.more-link}

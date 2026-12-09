@@ -42,10 +42,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-98e0e4d6d91b355eda50396b11f609ea.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8dce06502f71f332e32a0ceac57e8930.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,7 +86,169 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -103,27 +269,11 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../msc/index.html"> 
-<span class="menu-text">MSc</span></a>
-  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Projects</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">AI Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
-        <li>
-    <a class="dropdown-item" href="../projects/ai-competition.html">
- <span class="dropdown-text">AI Competition Platform</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/metaops.html">
- <span class="dropdown-text">MetaOps Cloud Console</span></a>
-  </li>  
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai-projects">    
         <li>
     <a class="dropdown-item" href="../projects/aiops.html">
  <span class="dropdown-text">AIOps Platform</span></a>
@@ -132,18 +282,35 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../projects/tiny-nature-club.html">
  <span class="dropdown-text">Tiny Nature Club (Hackathon)</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Earlier Work</li>
         <li>
     <a class="dropdown-item" href="../projects/tag-a-trip.html">
- <span class="dropdown-text">Tag A Trip (Capstone)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/bootcamp.html">
- <span class="dropdown-text">Data Science Bootcamp</span></a>
+ <span class="dropdown-text">Tag A Trip — Recommendation</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-engineering" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Engineering</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-engineering">    
+        <li>
+    <a class="dropdown-item" href="../projects/ai-competition.html">
+ <span class="dropdown-text">AI Competition Platform</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/metaops.html">
+ <span class="dropdown-text">MetaOps Cloud Console</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../msc/index.html"> 
+<span class="menu-text">Academic</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -159,6 +326,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -178,26 +346,29 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#flow" id="toc-flow" class="nav-link" data-scroll-target="#flow">Flow</a></li>
   </ul></li>
-  <li><a href="#stage-3-langgraph-based-multi-agent-aiops-platform-current" id="toc-stage-3-langgraph-based-multi-agent-aiops-platform-current" class="nav-link" data-scroll-target="#stage-3-langgraph-based-multi-agent-aiops-platform-current">4. Stage 3 — LangGraph-based Multi-agent AIOps Platform (current)</a>
+  <li><a href="#stage-3-langgraph-based-multi-agent-aiops-prototype" id="toc-stage-3-langgraph-based-multi-agent-aiops-prototype" class="nav-link" data-scroll-target="#stage-3-langgraph-based-multi-agent-aiops-prototype">4. Stage 3 — LangGraph-based Multi-agent AIOps Prototype</a>
   <ul class="collapse">
   <li><a href="#overall-architecture" id="toc-overall-architecture" class="nav-link" data-scroll-target="#overall-architecture">Overall Architecture</a></li>
   <li><a href="#keycloak-integration" id="toc-keycloak-integration" class="nav-link" data-scroll-target="#keycloak-integration">Keycloak Integration</a></li>
   <li><a href="#openwebui-integration" id="toc-openwebui-integration" class="nav-link" data-scroll-target="#openwebui-integration">OpenWebUI Integration</a></li>
   <li><a href="#single-agent-flow" id="toc-single-agent-flow" class="nav-link" data-scroll-target="#single-agent-flow">Single Agent Flow</a></li>
+  <li><a href="#openstack-sdk-instance-information-and-status" id="toc-openstack-sdk-instance-information-and-status" class="nav-link" data-scroll-target="#openstack-sdk-instance-information-and-status">OpenStack SDK — Instance Information and Status</a></li>
   <li><a href="#example-agent-request" id="toc-example-agent-request" class="nav-link" data-scroll-target="#example-agent-request">Example Agent Request</a></li>
   </ul></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges">5. Challenges</a></li>
-  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">6. What I Learned</a></li>
+  <li><a href="#limitations-and-next-steps" id="toc-limitations-and-next-steps" class="nav-link" data-scroll-target="#limitations-and-next-steps">6. Limitations and Next Steps</a></li>
+  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">7. What I Learned</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">AIOps Platform</h1>
-<p class="subtitle lead">AIOps System Connecting an LLM Agent to Existing Infrastructure Platforms</p>
+<p class="subtitle lead">An LLM Agent Prototype Connecting Existing Infrastructure Platforms to Natural-language Operations</p>
 </div>
 
 
@@ -231,37 +402,52 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><strong>Period</strong></td>
-<td>2024 – 2026 (ongoing)</td>
+<td>2024 – 2026</td>
 </tr>
 <tr class="even">
 <td><strong>Stack</strong></td>
-<td>LangGraph · OpenWebUI · MCP (K8sGPT · Grafana · OpenSearch) · Keycloak · FastAPI · Slack · Snort · Logstash</td>
+<td>LangGraph · OpenWebUI · MCP (K8sGPT · Grafana · OpenSearch) · OpenStack SDK · Keycloak · FastAPI · Slack · Snort · Logstash</td>
 </tr>
 </tbody>
 </table>
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">1. Overview</h2>
-<p>An AIOps system that connects infrastructure operations experience with an LLM-based interface, letting operators query infrastructure state and get support for operational tasks in natural language. This wasn’t a one-off project — it <strong>evolved across three stages</strong>.</p>
+<p>An AIOps system that connects infrastructure operations experience with an LLM-based interface, letting operators query infrastructure state and get support for operational tasks in natural language. It was not a one-off project: it <strong>evolved across three stages</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Prototype status
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The current stage is a <strong>working prototype</strong>, not a production-grade autonomous agent. It demonstrates the architecture (agent graph, MCP tool integration, authentication) on real infrastructure tools.</p>
+</div>
+</div>
 <pre class="text"><code>Slack-based single tool-calling bot (2024)
         ↓
 RAG + OpenWebUI integration for security event analysis (2025)
         ↓
-LangGraph-based multi-agent + multi-MCP-server integration (2026)</code></pre>
+LangGraph-based multi-agent + multi-MCP-server integration (2025 – 2026)</code></pre>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>My Role
+<span class="screen-reader-only">Note</span>My Contributions
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Developed and built a Slack-integrated K8s LLM bot (Azure Marketplace, 2024.03–2025.05)</li>
-<li>Integrated an in-house security-vulnerability RAG with OpenWebUI and deployed it alongside a Snort/Logstash-based log pipeline (2025.05–2025.10)</li>
-<li>Designed and implemented a LangGraph-based multi-agent architecture, integrated MCP servers (K8sGPT, Grafana, OpenSearch), built an MCP server management UI, developed a SQLite-based dynamic MCP registry, and applied OpenTelemetry/Jaeger tracing (2025– )</li>
+<li><strong>Stage 1</strong> (2024.03 – 2025.05): developed and built a Slack-integrated K8s LLM bot (Azure Marketplace)</li>
+<li><strong>Stage 2</strong> (2025.05 – 2025.10): integrated an in-house security-vulnerability RAG with OpenWebUI and deployed it alongside a Snort/Logstash-based log pipeline</li>
+<li><strong>Stage 3</strong> (2025 – 2026): designed and implemented a LangGraph-based multi-agent architecture, integrated MCP servers (K8sGPT, Grafana, OpenSearch), built an MCP server management UI, developed a SQLite-based dynamic MCP registry, and applied OpenTelemetry/Jaeger tracing</li>
+<li><strong>OpenWebUI integration</strong>: integrated the AIOps MCP server I developed into OpenWebUI</li>
+<li><strong>OpenStack SDK</strong>: developed, integrated and tested the retrieval of OpenStack instance information and status</li>
 <li>Debugged and resolved infrastructure issues that came up at each stage</li>
 </ul>
 </div>
@@ -269,7 +455,7 @@ LangGraph-based multi-agent + multi-MCP-server integration (2026)</code></pre>
 </section>
 <section id="stage-1-slack-integrated-k8s-llm-bot" class="level2">
 <h2 class="anchored" data-anchor-id="stage-1-slack-integrated-k8s-llm-bot">2. Stage 1 — Slack-integrated K8s LLM Bot</h2>
-<p>Built a conversational bot that, when mentioned in Slack, calls the K8sGPT tool to analyze Pod status and answer in natural language.</p>
+<p>Built a conversational bot that, when mentioned in Slack, calls the K8sGPT tool to analyse Pod status and answer in natural language.</p>
 <p><strong>Example — diagnosing CrashLoopBackOff</strong></p>
 <pre class="text"><code>User (Slack): @k8srca A specific Pod is in CrashLoopBackOff. Explain what's going on.
      ↓
@@ -296,7 +482,7 @@ Figure&nbsp;1: Example of the Slack bot (k8srca) diagnosing a CrashLoopBackOff P
 </section>
 <section id="stage-2-security-vulnerability-rag-openwebui-integration" class="level2">
 <h2 class="anchored" data-anchor-id="stage-2-security-vulnerability-rag-openwebui-integration">3. Stage 2 — Security-Vulnerability RAG + OpenWebUI Integration</h2>
-<p>Extended the existing K8s-focused bot with a pipeline that lets security events detected in network traffic be queried and analyzed in natural language.</p>
+<p>Extended the existing K8s-focused bot with a pipeline that lets security events detected in network traffic be queried and analysed in natural language.</p>
 <div id="fig-security-rag-arch" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-security-rag-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -317,8 +503,8 @@ Figure&nbsp;2: The security event analysis pipeline, from Snort-based traffic de
 <p>At this stage I put into practice the interaction pattern where OpenWebUI’s LLM converts a natural-language query into a structured tool call and then explains the result back to the user — which became the foundation for the next stage’s LangGraph-based multi-agent structure.</p>
 </section>
 </section>
-<section id="stage-3-langgraph-based-multi-agent-aiops-platform-current" class="level2">
-<h2 class="anchored" data-anchor-id="stage-3-langgraph-based-multi-agent-aiops-platform-current">4. Stage 3 — LangGraph-based Multi-agent AIOps Platform (current)</h2>
+<section id="stage-3-langgraph-based-multi-agent-aiops-prototype" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-langgraph-based-multi-agent-aiops-prototype">4. Stage 3 — LangGraph-based Multi-agent AIOps Prototype</h2>
 <p>Extended the original single-bot structure into a LangGraph-based multi-agent architecture and integrated multiple MCP servers (K8sGPT, Grafana, OpenSearch).</p>
 <section id="overall-architecture" class="level3">
 <h3 class="anchored" data-anchor-id="overall-architecture">Overall Architecture</h3>
@@ -352,7 +538,7 @@ Figure&nbsp;2: The security event analysis pipeline, from Snort-based traffic de
 </section>
 <section id="openwebui-integration" class="level3">
 <h3 class="anchored" data-anchor-id="openwebui-integration">OpenWebUI Integration</h3>
-<p>In this architecture, OpenWebUI <strong>acts as both the MCP Host and the MCP Client at the same time</strong>.</p>
+<p>I integrated the AIOps MCP server I developed into OpenWebUI. In this architecture, OpenWebUI <strong>acts as both the MCP Host and the MCP Client at the same time</strong>.</p>
 <pre class="text"><code>User → OpenWebUI (MCP Host/Client) → Authentication → AIOps Backend → Agent → MCP Server (Tool) → Response</code></pre>
 <ul>
 <li>Built a UI inside OpenWebUI for registering/managing MCP servers (K8sGPT, Grafana, OpenSearch)</li>
@@ -401,6 +587,10 @@ Figure&nbsp;3: The <code>aiops-agent</code> graph as seen in OpenWebUI’s Agent
 <li><strong>final response</strong>: synthesizes the full state (whether a restart happened, the target Pod, etc.) into an investigation report</li>
 </ul>
 </section>
+<section id="openstack-sdk-instance-information-and-status" class="level3">
+<h3 class="anchored" data-anchor-id="openstack-sdk-instance-information-and-status">OpenStack SDK — Instance Information and Status</h3>
+<p>Alongside the Kubernetes and monitoring tools, I developed, integrated and tested the retrieval of <strong>OpenStack instance information and status</strong> using the OpenStack SDK. This extends the prototype beyond Kubernetes to OpenStack, the cloud platform I also worked on in the <a href="../projects/metaops.html">MetaOps Cloud Console</a>.</p>
+</section>
 <section id="example-agent-request" class="level3">
 <h3 class="anchored" data-anchor-id="example-agent-request">Example Agent Request</h3>
 <pre class="text"><code>"Check the current status of the GPU nodes."
@@ -420,8 +610,16 @@ Agent → Tool Selection → Infrastructure/Monitoring MCP (K8sGPT/Grafana) → 
 <li>Implemented tool calling and per-agent tool filtering across multiple MCP servers</li>
 </ul>
 </section>
+<section id="limitations-and-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-next-steps">6. Limitations and Next Steps</h2>
+<ul>
+<li><strong>Prototype, not production.</strong> Automated actions such as Pod restarts would need stronger guardrails, approval steps and audit logging before running on production clusters.</li>
+<li><strong>Rule-based decisions.</strong> The restart decision is a rule-based conditional node; the LLM is used for diagnosis and reporting rather than for deciding actions.</li>
+<li><strong>Evaluation.</strong> A natural next step is a systematic evaluation of agent behaviour (correct tool selection, diagnosis quality, failure handling), which I plan to explore in an independent agent project.</li>
+</ul>
+</section>
 <section id="what-i-learned" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-learned">6. What I Learned</h2>
+<h2 class="anchored" data-anchor-id="what-i-learned">7. What I Learned</h2>
 <ul>
 <li>Experience gradually evolving a Slack-based single tool-calling bot into a LangGraph-based multi-agent structure</li>
 <li>Experience designing an architecture where OpenWebUI serves as an MCP Host/Client</li>
@@ -436,6 +634,19 @@ Agent → Tool Selection → Infrastructure/Monitoring MCP (K8sGPT/Grafana) → 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -841,7 +1052,7 @@ Agent → Tool Selection → Infrastructure/Monitoring MCP (K8sGPT/Grafana) → 
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>© 2026 Amber Lee</p>
+<p>© 2026 Ahreum (Amber) Lee</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

@@ -42,10 +42,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-98e0e4d6d91b355eda50396b11f609ea.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8dce06502f71f332e32a0ceac57e8930.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,7 +82,169 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -99,27 +265,11 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./about.html" aria-current="page"> 
-<span class="menu-text">About</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./msc/index.html"> 
-<span class="menu-text">MSc</span></a>
-  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Projects</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">AI Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
-        <li>
-    <a class="dropdown-item" href="./projects/ai-competition.html">
- <span class="dropdown-text">AI Competition Platform</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./projects/metaops.html">
- <span class="dropdown-text">MetaOps Cloud Console</span></a>
-  </li>  
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai-projects">    
         <li>
     <a class="dropdown-item" href="./projects/aiops.html">
  <span class="dropdown-text">AIOps Platform</span></a>
@@ -128,18 +278,35 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./projects/tiny-nature-club.html">
  <span class="dropdown-text">Tiny Nature Club (Hackathon)</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Earlier Work</li>
         <li>
     <a class="dropdown-item" href="./projects/tag-a-trip.html">
- <span class="dropdown-text">Tag A Trip (Capstone)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./projects/bootcamp.html">
- <span class="dropdown-text">Data Science Bootcamp</span></a>
+ <span class="dropdown-text">Tag A Trip — Recommendation</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-engineering" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Engineering</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-engineering">    
+        <li>
+    <a class="dropdown-item" href="./projects/ai-competition.html">
+ <span class="dropdown-text">AI Competition Platform</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects/metaops.html">
+ <span class="dropdown-text">MetaOps Cloud Console</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./msc/index.html"> 
+<span class="menu-text">Academic</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./about.html" aria-current="page"> 
+<span class="menu-text">About</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -155,6 +322,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -166,6 +334,7 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -186,44 +355,58 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="amber-lee" class="level2">
-<h2 class="anchored" data-anchor-id="amber-lee">Amber Lee</h2>
-<p>Platform / Infrastructure Engineer</p>
-<p>Amber worked at Devstack for about three years as a Cloud &amp; AI Platform Engineer, building and operating platforms based on Kubernetes, Kubeflow, and OpenStack. Across services actually delivered to end users, she worked through multiple layers of the platform — backend development, authentication integration, GPU workload operations, cloud resource management, billing, monitoring, and troubleshooting. More recently, she has been extending her infrastructure operations experience into AIOps by connecting it with a LangGraph-based LLM Agent.</p>
-<p>She is now pursuing an MSc in Data Science at the University of Bath (from September 2026).</p>
+<section id="ahreum-amber-lee" class="level2">
+<h2 class="anchored" data-anchor-id="ahreum-amber-lee">Ahreum (Amber) Lee</h2>
+<p>Software Engineer | Applied AI &amp; Machine Learning Systems</p>
+<p>I spent about three years at Devstack as a Cloud &amp; AI Platform Engineer, building and operating platforms based on Kubernetes, Kubeflow and OpenStack. Working on services used by real customers, I covered many layers of the platform: backend development, authentication, GPU workload operations, cloud resource management, billing, monitoring and troubleshooting. Over the last two years of that role, I also connected this infrastructure experience to LLM-based tools, evolving a Slack bot into an AIOps prototype built with LangGraph and MCP.</p>
+<p>I am now studying for an MSc in Data Science at the University of Bath (from September 2026). I want to understand machine learning from its mathematical and statistical foundations, not only through APIs, and to combine that with my engineering background to build reliable, end-to-end AI systems.</p>
+</section>
+<section id="career-interests" class="level2">
+<h2 class="anchored" data-anchor-id="career-interests">Career Interests</h2>
+<ul>
+<li>AI Engineer / Applied AI Engineer</li>
+<li>Machine Learning Engineer / MLOps Engineer</li>
+<li>AI Systems Engineer, or Software Engineer specialising in AI/ML systems</li>
+</ul>
 </section>
 <section id="professional-experience" class="level2">
 <h2 class="anchored" data-anchor-id="professional-experience">Professional Experience</h2>
-<p><strong>Devstack — Cloud &amp; AI Platform Engineer</strong> (2023 – Present)</p>
+<p><strong>Devstack — Cloud &amp; AI Platform Engineer</strong> (2023 – 2026)</p>
 <ul>
-<li>Developed and enhanced an OpenStack-based cloud console (MetaOps Console)</li>
+<li>Developed and enhanced an OpenStack-based cloud console (<a href="./projects/metaops.html">MetaOps Console</a>)</li>
 <li>Integrated monitoring (Prometheus) and billing (CloudKitty)</li>
 <li>Built automated resource-request workflows using Adjutant and Mistral</li>
 <li>Developed a backup UI based on OpenStack Freezer</li>
 <li>Deployed and operated services in Kubernetes environments</li>
-<li>Built and operated AI competition platforms (KAIST, Korea Astronomy and Space Science Institute)</li>
+<li>Built and operated GPU environments for two runs of a joint KAIST and Korea Astronomy and Space Science Institute AI competition within one month (<a href="./projects/ai-competition.html">AI Competition Platform</a>)</li>
 <li>Integrated JupyterHub and Kubeflow for AI environments</li>
-<li>Developed AI-security integration based on Snort + OpenWebUI</li>
+<li>Developed an AIOps prototype with LangGraph, MCP servers and OpenWebUI (<a href="./projects/aiops.html">AIOps Platform</a>), and an AI-security integration based on Snort and OpenWebUI</li>
 <li>Contributed to proposals for government-funded AI projects, including CWE-based security data and AI platforms</li>
 </ul>
 </section>
 <section id="education" class="level2">
 <h2 class="anchored" data-anchor-id="education">Education</h2>
 <ul>
+<li><strong>University of Bath</strong> — MSc Data Science (2026 – ), Global Excellence Scholarship recipient</li>
 <li><strong>Hongik University</strong> — B.Sc. Computer Engineering (2018 – 2024); capstone project: <a href="./projects/tag-a-trip.html">Tag A Trip</a></li>
 <li><strong>HyperionDev</strong> — <a href="./projects/bootcamp.html">Data Science Bootcamp</a>, UK (2023)</li>
-<li><strong>University of Bath</strong> — MSc Data Science (2026.09 – ), Global Excellence Scholarship recipient</li>
 </ul>
 </section>
 <section id="skills" class="level2">
 <h2 class="anchored" data-anchor-id="skills">Skills</h2>
+<p><strong>Professional experience</strong></p>
 <ul>
-<li><strong>Cloud &amp; DevOps</strong>: OpenStack, Kubernetes, Docker, AWS</li>
-<li><strong>Backend / Frontend</strong>: FastAPI, Next.js, React</li>
-<li><strong>AI Platforms</strong>: Kubeflow, JupyterHub, OpenWebUI</li>
-<li><strong>Monitoring</strong>: Prometheus, CloudKitty</li>
+<li><strong>Cloud &amp; DevOps</strong>: OpenStack, Kubernetes, Docker, AWS, GCP</li>
+<li><strong>Backend / Frontend</strong>: Python, FastAPI, React, Next.js, SQL</li>
+<li><strong>AI platforms &amp; applied AI</strong>: Kubeflow, JupyterHub, OpenWebUI, LangGraph, MCP</li>
+<li><strong>Monitoring &amp; billing</strong>: Prometheus, Grafana, CloudKitty</li>
 <li><strong>Security</strong>: Keycloak (OIDC), Snort</li>
-<li><strong>Languages</strong>: Python, JavaScript, SQL</li>
+</ul>
+<p><strong>Currently developing (MSc Data Science)</strong></p>
+<ul>
+<li>Machine learning and deep learning</li>
+<li>Statistical modelling and inference</li>
+<li>Mathematical foundations: linear algebra, probability, optimisation</li>
 </ul>
 </section>
 <section id="contact" class="level2">
@@ -240,6 +423,19 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -645,7 +841,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>© 2026 Amber Lee</p>
+<p>© 2026 Ahreum (Amber) Lee</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

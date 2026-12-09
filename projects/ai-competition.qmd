@@ -1,6 +1,6 @@
 ---
 title: "AI Competition Platform"
-subtitle: "Kubernetes / Kubeflow-based GPU AI Competition Platform"
+subtitle: "AI Infrastructure for Model Development — GPU Environments on Kubernetes, Kubeflow and GCP"
 toc: true
 ---
 
@@ -8,14 +8,18 @@ toc: true
 | | |
 |---|---|
 | **Role** | Platform / Infrastructure Engineer |
-| **Domain** | AI Competition Platform |
+| **Domain** | AI infrastructure / ML development platform |
+| **Organisers** | Joint AI competition by KAIST and the Korea Astronomy and Space Science Institute (KASI) |
+| **Scale** | Two runs of the competition within one month |
 | **Period** | 2026 |
-| **Stack** | Kubernetes · Kubeflow · Keycloak · FastAPI · MariaDB · Ant Design |
+| **Stack** | Kubernetes · Kubeflow · GCP · Keycloak · FastAPI · MariaDB · Ant Design |
 :::
 
 ## 1. Overview
 
-A platform that lets AI competition participants go through the entire competition workflow through a web platform.
+A platform that lets AI competition participants go through the entire competition workflow, from a GPU development environment to automatic scoring, through a single web platform.
+
+This was **platform engineering, not model development**: I built and operated the environments in which participants developed and tested their own models.
 
 ```text
 Join competition
@@ -27,14 +31,16 @@ Join competition
 → Check leaderboard
 ```
 
-- 134 participants across 92 teams entered the competition
+- Operated **two runs** of the same competition within one month
+- In the second run, 134 participants across 92 teams entered the competition
 - 33 teams (63 participants) advanced to the final round
-- One NVIDIA A100 40GB GPU allocated per team
-- Kubernetes / Kubeflow Notebook-based per-team work environment
+- **33 GPU-equipped VMs on GCP** for the main competition environment: one VM per finalist team, each with one NVIDIA A100 40GB GPU
+- Kubernetes / Kubeflow Notebook-based per-team work environment, with **Jupyter Notebook and VS Code** development environments
 - Automated submission / scoring system
 
 ::: {.callout-note}
-## My Role
+## My Contributions
+- Deployed and validated the 33 GPU-equipped VMs on GCP
 - Designed and provisioned per-team infrastructure manifests (Kubeflow Profile / Notebook / PV / PVC)
 - Built a Python (Jinja2)-based pipeline to auto-generate manifests
 - Operated Kubernetes Notebooks and handled incidents
@@ -114,7 +120,7 @@ flowchart TD
 To give each team an isolated work environment, I created one Kubeflow **Profile** per team (namespace-level isolation + RBAC) and provisioned a **Notebook** and **PV/PVC** inside each.
 
 - Built a pipeline that generates per-team Kubeflow Profile / Notebook / PersistentVolume / PersistentVolumeClaim manifests using Python and Jinja2 templates
-- Standardized repetitive infrastructure provisioning across ~30 teams as code
+- Standardised repetitive infrastructure provisioning across ~30 teams as code
 - Connected per-team GPU / CPU / Memory resources and NFS-backed storage
 - Managed Notebook Pod lifecycle and handled incidents during operation
 - Provided Kubeflow Pipelines alongside Notebooks, while disabling other Kubeflow features to keep the operational scope narrow

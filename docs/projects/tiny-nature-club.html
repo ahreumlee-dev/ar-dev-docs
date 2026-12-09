@@ -77,10 +77,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-98e0e4d6d91b355eda50396b11f609ea.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1d31a4f7a251bade64c834abd567611.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8dce06502f71f332e32a0ceac57e8930.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f9d0feaedb2705bbf7774ef7e4e0ae28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -113,7 +117,169 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -134,27 +300,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../msc/index.html"> 
-<span class="menu-text">MSc</span></a>
-  </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Projects</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ai-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">AI Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
-        <li>
-    <a class="dropdown-item" href="../projects/ai-competition.html">
- <span class="dropdown-text">AI Competition Platform</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/metaops.html">
- <span class="dropdown-text">MetaOps Cloud Console</span></a>
-  </li>  
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ai-projects">    
         <li>
     <a class="dropdown-item" href="../projects/aiops.html">
  <span class="dropdown-text">AIOps Platform</span></a>
@@ -163,18 +313,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../projects/tiny-nature-club.html">
  <span class="dropdown-text">Tiny Nature Club (Hackathon)</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Earlier Work</li>
         <li>
     <a class="dropdown-item" href="../projects/tag-a-trip.html">
- <span class="dropdown-text">Tag A Trip (Capstone)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/bootcamp.html">
- <span class="dropdown-text">Data Science Bootcamp</span></a>
+ <span class="dropdown-text">Tag A Trip — Recommendation</span></a>
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-engineering" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Engineering</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-engineering">    
+        <li>
+    <a class="dropdown-item" href="../projects/ai-competition.html">
+ <span class="dropdown-text">AI Competition Platform</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/metaops.html">
+ <span class="dropdown-text">MetaOps Cloud Console</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../msc/index.html"> 
+<span class="menu-text">Academic</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -190,6 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -203,22 +371,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">1. Overview</a></li>
-  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works">2. How It Works</a></li>
-  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">3. Architecture</a></li>
-  <li><a href="#ai-photo-check-zero-shot-with-mobileclip2" id="toc-ai-photo-check-zero-shot-with-mobileclip2" class="nav-link" data-scroll-target="#ai-photo-check-zero-shot-with-mobileclip2">4. AI Photo Check — Zero-shot with MobileCLIP2</a></li>
-  <li><a href="#privacy-safety" id="toc-privacy-safety" class="nav-link" data-scroll-target="#privacy-safety">5. Privacy &amp; Safety</a></li>
-  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">6. What I Learned</a></li>
+  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">1. Project Overview</a></li>
+  <li><a href="#problem-statement" id="toc-problem-statement" class="nav-link" data-scroll-target="#problem-statement">2. Problem Statement</a></li>
+  <li><a href="#my-role-and-contributions" id="toc-my-role-and-contributions" class="nav-link" data-scroll-target="#my-role-and-contributions">3. My Role and Contributions</a></li>
+  <li><a href="#technical-approach-and-architecture" id="toc-technical-approach-and-architecture" class="nav-link" data-scroll-target="#technical-approach-and-architecture">4. Technical Approach and Architecture</a></li>
+  <li><a href="#implementation-zero-shot-photo-check" id="toc-implementation-zero-shot-photo-check" class="nav-link" data-scroll-target="#implementation-zero-shot-photo-check">5. Implementation — Zero-shot Photo Check</a></li>
+  <li><a href="#evaluation-and-results" id="toc-evaluation-and-results" class="nav-link" data-scroll-target="#evaluation-and-results">6. Evaluation and Results</a></li>
+  <li><a href="#limitations-and-future-improvements" id="toc-limitations-and-future-improvements" class="nav-link" data-scroll-target="#limitations-and-future-improvements">7. Limitations and Future Improvements</a></li>
+  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">8. What I Learned</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Tiny Nature Club</h1>
-<p class="subtitle lead">Wellness Hackathon — a gamified nudge to put the phone down and step outside</p>
+<p class="subtitle lead">Wellness Hackathon: Build AI That Makes People Feel Better — London, December 2026</p>
 </div>
 
 
@@ -244,15 +415,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Role</strong></td>
-<td>Team Leader · Product, Full-stack Integration, Cloud Deployment</td>
+<td>Team Leader · Product Direction, Application Integration, Cloud Deployment</td>
 </tr>
 <tr class="even">
 <td><strong>Event</strong></td>
-<td>Wellness Hackathon (one day, team of four)</td>
+<td>Wellness Hackathon: Build AI That Makes People Feel Better (London)</td>
 </tr>
 <tr class="odd">
-<td><strong>Period</strong></td>
-<td>December 2026</td>
+<td><strong>Date</strong></td>
+<td>5 December 2026 · one-day hackathon · team of four</td>
 </tr>
 <tr class="even">
 <td><strong>Result</strong></td>
@@ -280,79 +451,55 @@ Figure&nbsp;1: The app’s five screens: onboarding, today’s quest, friends, j
 </figcaption>
 </figure>
 </div>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">1. Overview</h2>
-<p>Tiny Nature Club is a gamified wellness platform designed to <strong>reduce screen time and encourage outdoor activity</strong> through daily nature-based challenges, photo sharing, and collectible character rewards.</p>
-<p>We built it as a team of four during a one-day hackathon. Each day the user gets <strong>one small outdoor quest</strong>, such as <em>“Capture today’s sky”</em> or <em>“Photograph the same tree you recorded earlier”</em>. The quest is locked for 24 hours. The user takes a fresh photo in the app’s own camera, answers a one-line journal prompt, and shares the result with approved friends only. Streaks earn tokens that dress up a pixel-art companion.</p>
-<p>The design is deliberately the opposite of a social feed: <strong>no public feed and no endless scroll</strong>. The app is meant to be opened briefly, then put away.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>My Role
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>As team leader, I worked across the whole product rather than one layer:</p>
-<ul>
-<li><strong>Product development</strong>: shaping the daily-quest loop and keeping the scope achievable within one day</li>
-<li><strong>Full-stack integration</strong>: connecting the React frontend to the FastAPI backend (accounts, cloud save, places, photo check)</li>
-<li><strong>Cloud deployment</strong>: shipping the frontend on Cloudflare and the API on Render so the team could demo a live URL on their phones</li>
-</ul>
-</div>
-</div>
+<section id="project-overview" class="level2">
+<h2 class="anchored" data-anchor-id="project-overview">1. Project Overview</h2>
+<p>Tiny Nature Club is a gamified wellness platform designed to <strong>reduce screen time and encourage outdoor activity</strong> through daily nature-based challenges, photo sharing and collectible character rewards.</p>
+<p>It was built by a team of four in a single day. The project integrates <strong>Google Maps</strong> for location-based challenges and a <strong>MobileCLIP2 zero-shot image classification</strong> pipeline for photo validation.</p>
 </section>
-<section id="how-it-works" class="level2">
-<h2 class="anchored" data-anchor-id="how-it-works">2. How It Works</h2>
-<pre class="text"><code>Pick a category (Nature · Sky · Pets · Friends · Movement · Location)
-→ one quest, locked for 24 hours
-→ take a photo in the in-app camera (no gallery upload)
-→ AI photo check: does it fit the prompt? was it taken outdoors?
-→ one-line journal entry + minutes spent outside
-→ share with approved friends · earn streak tokens · dress up your companion</code></pre>
+<section id="problem-statement" class="level2">
+<h2 class="anchored" data-anchor-id="problem-statement">2. Problem Statement</h2>
+<p>Most apps compete for attention and reward time spent on screen. The hackathon brief asked for AI that makes people feel better, so we set out to build the opposite: an app that is opened briefly, sends the user outside, and then gets out of the way.</p>
+<p>Each day the user gets <strong>one small outdoor quest</strong>, such as <em>“Capture today’s sky”</em>. The quest is locked for 24 hours. The user takes a fresh photo in the app’s own camera, answers a one-line journal prompt, and shares it with approved friends only. Streaks earn tokens that dress up a pixel-art companion. There is <strong>no public feed and no endless scroll</strong>.</p>
+</section>
+<section id="my-role-and-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="my-role-and-contributions">3. My Role and Contributions</h2>
+<p>This was a team project. The table separates my own contributions from the work of the team as a whole.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
 <col style="width: 50%">
 </colgroup>
-<thead>
-<tr class="header">
-<th>Feature</th>
-<th>What it does</th>
-</tr>
-</thead>
 <tbody>
 <tr class="odd">
-<td>Daily quest</td>
-<td>One prompt per 24 hours, with a “Surprise me” option</td>
+<td><strong>My contributions</strong></td>
+<td><strong>Team leadership</strong>: coordinated a team of four and kept the scope achievable within one day</td>
 </tr>
 <tr class="even">
-<td>Location quests</td>
-<td>Choose a distance and walk time; the app finds a real public place nearby and shows it on a pixel-art map with walking directions</td>
+<td></td>
+<td><strong>Product direction</strong>: shaped the daily-quest concept and the core user flow</td>
 </tr>
 <tr class="odd">
-<td>Photo check</td>
-<td>Zero-shot classification checks the photo against the quest (details below)</td>
+<td></td>
+<td><strong>AI approach</strong>: proposed using a small image classification model to check photos, with fine-tuning if needed. The team used a pretrained MobileCLIP2 model zero-shot; we did not fine-tune it</td>
 </tr>
 <tr class="even">
-<td>Journal</td>
-<td>Notebook, tree memories, and gratitude entries, with weekly stats</td>
+<td></td>
+<td><strong>Application development and integration</strong>: connected the frontend and backend into one working application</td>
 </tr>
 <tr class="odd">
-<td>Companion</td>
-<td>Streak tokens buy outfits in a shop; milestones unlock new items</td>
+<td></td>
+<td><strong>Cloud deployment</strong>: deployed the frontend on Cloudflare and the backend on Render, so the app could be demoed live on phones</td>
 </tr>
 <tr class="even">
-<td>Friends</td>
-<td>Private sharing with approved friends: likes and comments, no public feed</td>
+<td><strong>Team (all four members)</strong></td>
+<td>Built the frontend, backend, photo-check pipeline, map integration and pixel-art design together</td>
 </tr>
 </tbody>
 </table>
+<p>I did not design the model architecture or train the model. My contribution to the AI part was the technical direction and integrating the model into the application.</p>
 </section>
-<section id="architecture" class="level2">
-<h2 class="anchored" data-anchor-id="architecture">3. Architecture</h2>
+<section id="technical-approach-and-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="technical-approach-and-architecture">4. Technical Approach and Architecture</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -383,66 +530,59 @@ Figure&nbsp;1: The app’s five screens: onboarding, today’s quest, friends, j
 </tr>
 <tr class="odd">
 <td>ML</td>
-<td>PyTorch + <strong>MobileCLIP2-S0</strong> via <code>open_clip</code>, running on the server’s CPU</td>
+<td>PyTorch + pretrained <strong>MobileCLIP2-S0</strong> via <code>open_clip</code>, running on the server’s CPU</td>
 </tr>
 </tbody>
 </table>
-<p>Two choices kept the demo robust:</p>
+<pre class="text"><code>Pick a category (Nature · Sky · Pets · Friends · Movement · Location)
+→ one quest, locked for 24 hours
+→ take a photo in the in-app camera (no gallery upload)
+→ photo check: does it fit the prompt? was it taken outdoors?
+→ one-line journal entry + minutes spent outside
+→ share with approved friends · earn streak tokens · dress up your companion</code></pre>
+<p>Two design decisions kept the demo robust:</p>
 <ul>
-<li><strong>The frontend works without the backend.</strong> If the API is unreachable, the app falls back to local storage, demo places and a drawn map, so a failing dependency never takes the demo down.</li>
+<li><strong>The frontend works without the backend.</strong> If the API is unreachable, the app falls back to local storage, demo places and a drawn map.</li>
 <li><strong>The Google API key stays on the server.</strong> The browser never sees it, and the key is restricted to the two Maps APIs it needs.</li>
 </ul>
 </section>
-<section id="ai-photo-check-zero-shot-with-mobileclip2" class="level2">
-<h2 class="anchored" data-anchor-id="ai-photo-check-zero-shot-with-mobileclip2">4. AI Photo Check — Zero-shot with MobileCLIP2</h2>
-<p>The photo check answers two questions with no training data at all: <strong>does the photo match the prompt</strong>, and <strong>was it taken outdoors</strong>?</p>
-<p>It uses CLIP-style zero-shot classification. The photo and a set of text descriptions are embedded into the same space. A softmax over their similarities then shows which descriptions fit the photo best.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> targets <span class="op">+</span> distractors <span class="op">+</span> NEGATIVES</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>image_emb <span class="op">=</span> model.encode_image(preprocess(img).unsqueeze(<span class="dv">0</span>))</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>image_emb <span class="op">=</span> image_emb <span class="op">/</span> image_emb.norm(dim<span class="op">=-</span><span class="dv">1</span>, keepdim<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>probs <span class="op">=</span> (logit_scale <span class="op">*</span> image_emb <span class="op">@</span> text_emb(labels).T).softmax(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>]</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>match <span class="op">=</span> probs[: <span class="bu">len</span>(targets)].<span class="bu">sum</span>()      <span class="co"># P(photo fits the quest)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The tricky part was <strong>choosing the labels</strong>, not the model:</p>
+<section id="implementation-zero-shot-photo-check" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-zero-shot-photo-check">5. Implementation — Zero-shot Photo Check</h2>
+<p>The photo check answers two questions without any training data: does the photo match the quest, and was it taken outdoors?</p>
+<p>The team’s implementation uses CLIP-style zero-shot classification. The photo and a set of text descriptions are embedded into the same space, and a softmax over their similarities shows which descriptions fit the photo best:</p>
 <ul>
-<li><strong>Targets</strong> describe the quest, e.g.&nbsp;<em>“a photo of the sky”</em>, <em>“a photo of clouds”</em>.</li>
-<li><strong>Negatives</strong> catch common ways of gaming it: <em>“a photo of a room indoors”</em>, <em>“a screenshot of a phone or computer screen”</em>, <em>“a photo of food on a plate”</em>, <em>“a dark blurry photo”</em>.</li>
-<li><strong>Distractors are category-aware.</strong> Outdoor scenery categories overlap: a tree photo shows sky, and a walk passes trees. So nature, sky, movement and location don’t compete against each other. Pets and people are distinct enough to act as distractors.</li>
-<li>A separate three-way check (<em>outdoors / indoors / screenshot</em>) estimates whether the photo was taken outside.</li>
+<li><strong>Target descriptions</strong> for the quest, e.g.&nbsp;<em>“a photo of the sky”</em></li>
+<li><strong>Negative descriptions</strong> for common non-matches, e.g.&nbsp;<em>“a photo of a room indoors”</em>, <em>“a screenshot of a phone or computer screen”</em></li>
+<li>A separate check (<em>outdoors / indoors / screenshot</em>) for whether the photo was taken outside</li>
 </ul>
-<p>The match score maps to a soft verdict: <strong>likely</strong> (≥ 0.5), <strong>possible</strong> (≥ 0.15) or <strong>unlikely</strong>. Because zero-shot models can be wrong, the result is shown as a <strong>suggestion and never blocks posting</strong>. A wellness app shouldn’t punish someone who did go outside.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why MobileCLIP2
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>MobileCLIP2-S0 is small enough to run on a CPU-only server (about 300 MB, around 10 seconds to load), and it needs no labelled data. That made it workable for a one-day build. The model loads in a background thread, and the app returns a demo answer until it is ready, so startup never blocks the API.</p>
-</div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>probs <span class="op">=</span> (logit_scale <span class="op">*</span> image_emb <span class="op">@</span> text_emb(labels).T).softmax(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>match <span class="op">=</span> probs[: <span class="bu">len</span>(targets)].<span class="bu">sum</span>()      <span class="co"># share of probability on the quest's descriptions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The score maps to a soft verdict (<em>likely / possible / unlikely</em>). It is shown as a <strong>suggestion and never blocks posting</strong>, because a wellness app should not punish someone who did go outside.</p>
 </section>
-<section id="privacy-safety" class="level2">
-<h2 class="anchored" data-anchor-id="privacy-safety">5. Privacy &amp; Safety</h2>
-<p>For a photo-sharing app, a few safeguards were built in from the start:</p>
+<section id="evaluation-and-results" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-and-results">6. Evaluation and Results</h2>
 <ul>
-<li><strong>No public feed</strong>: posts go to approved friends only</li>
-<li><strong>Location data stripped</strong>: uploaded photos are re-encoded on the server, which removes GPS metadata</li>
-<li><strong>Rate limiting</strong> on the photo-check endpoint and <strong>upload size limits</strong> (4 MB)</li>
-<li><strong>Passwords hashed with scrypt</strong>; sessions use bearer tokens</li>
-<li><strong>Licences checked</strong>: MobileCLIP2 weights are research-licensed, so the model can be switched off (or swapped) before any commercial launch</li>
+<li><strong>Ranked 13th of 39 teams</strong> (top 33%)</li>
+<li>A working, deployed application demoed live on phones</li>
+</ul>
+<p>We did <strong>not</strong> formally evaluate the photo-check model (for example, accuracy on a labelled set of photos). Its verdict thresholds are fixed values in the code rather than tuned on data.</p>
+</section>
+<section id="limitations-and-future-improvements" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-improvements">7. Limitations and Future Improvements</h2>
+<ul>
+<li><strong>Evaluate the classifier.</strong> Build a small labelled set of quest photos and measure how often the verdict is correct before relying on it.</li>
+<li><strong>Fine-tune, as originally proposed.</strong> A small model fine-tuned on outdoor and nature photos could be more reliable than zero-shot prompts.</li>
+<li><strong>Licensing.</strong> The MobileCLIP2 weights are released for research use, so the model would need to be replaced before any commercial launch.</li>
+<li><strong>Real friend connections.</strong> Friends and the weather panel were still sample data in the hackathon version.</li>
+<li><strong>Privacy safeguards</strong> already in place should be kept: photos are re-encoded to strip GPS data, uploads are size-limited and the photo check is rate-limited.</li>
 </ul>
 </section>
 <section id="what-i-learned" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-learned">6. What I Learned</h2>
+<h2 class="anchored" data-anchor-id="what-i-learned">8. What I Learned</h2>
 <ul>
-<li><strong>Scope is the main decision in a one-day build.</strong> Giving every external dependency (API, model, maps) a fallback keeps the core loop usable even when one of them fails.</li>
-<li><strong>Zero-shot ML is mostly prompt design.</strong> Label wording, negatives and category-aware distractors mattered more than the model itself.</li>
-<li><strong>ML in a wellness product should be gentle.</strong> A confidence score works better as a nudge than as a gate.</li>
-<li><strong>Leading a small team</strong> meant switching between product, integration and deployment throughout the day, and keeping everyone working towards one demo.</li>
+<li>Leading a team in a one-day build is mostly about scope: deciding early what the demo must show, and what can be mocked or left out.</li>
+<li>Choosing a pretrained model and integrating it into an application is a different skill from training one. The next step for me is to evaluate and fine-tune a model properly.</li>
+<li>Deployment was part of the product, not an afterthought: phone browsers only allow camera access over HTTPS, so the in-app camera could only be demoed from a live deployment.</li>
 </ul>
 
 
@@ -451,6 +591,19 @@ Figure&nbsp;1: The app’s five screens: onboarding, today’s quest, friends, j
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -856,7 +1009,7 @@ Figure&nbsp;1: The app’s five screens: onboarding, today’s quest, friends, j
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>© 2026 Amber Lee</p>
+<p>© 2026 Ahreum (Amber) Lee</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

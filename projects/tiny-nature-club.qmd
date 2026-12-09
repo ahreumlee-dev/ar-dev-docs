@@ -1,15 +1,15 @@
 ---
 title: "Tiny Nature Club"
-subtitle: "Wellness Hackathon — a gamified nudge to put the phone down and step outside"
+subtitle: "Wellness Hackathon: Build AI That Makes People Feel Better — London, December 2026"
 toc: true
 ---
 
 ::: {.project-meta}
 | | |
 |---|---|
-| **Role** | Team Leader · Product, Full-stack Integration, Cloud Deployment |
-| **Event** | Wellness Hackathon (one day, team of four) |
-| **Period** | December 2026 |
+| **Role** | Team Leader · Product Direction, Application Integration, Cloud Deployment |
+| **Event** | Wellness Hackathon: Build AI That Makes People Feel Better (London) |
+| **Date** | 5 December 2026 · one-day hackathon · team of four |
 | **Result** | Ranked 13th of 39 teams (top 33%) |
 | **Stack** | React · TypeScript · FastAPI · Python · SQLite · PyTorch · MobileCLIP2 · Google Maps API · Cloudflare · Render |
 :::
@@ -28,44 +28,34 @@ toc: true
 The app's five screens: onboarding, today's quest, friends, journal, and the companion with its collectible outfits
 :::
 
-## 1. Overview
+## 1. Project Overview
 
-Tiny Nature Club is a gamified wellness platform designed to **reduce screen time and encourage outdoor activity** through daily nature-based challenges, photo sharing, and collectible character rewards.
+Tiny Nature Club is a gamified wellness platform designed to **reduce screen time and encourage outdoor activity** through daily nature-based challenges, photo sharing and collectible character rewards.
 
-We built it as a team of four during a one-day hackathon. Each day the user gets **one small outdoor quest**, such as *"Capture today's sky"* or *"Photograph the same tree you recorded earlier"*. The quest is locked for 24 hours. The user takes a fresh photo in the app's own camera, answers a one-line journal prompt, and shares the result with approved friends only. Streaks earn tokens that dress up a pixel-art companion.
+It was built by a team of four in a single day. The project integrates **Google Maps** for location-based challenges and a **MobileCLIP2 zero-shot image classification** pipeline for photo validation.
 
-The design is deliberately the opposite of a social feed: **no public feed and no endless scroll**. The app is meant to be opened briefly, then put away.
+## 2. Problem Statement
 
-::: {.callout-note}
-## My Role
-As team leader, I worked across the whole product rather than one layer:
+Most apps compete for attention and reward time spent on screen. The hackathon brief asked for AI that makes people feel better, so we set out to build the opposite: an app that is opened briefly, sends the user outside, and then gets out of the way.
 
-- **Product development**: shaping the daily-quest loop and keeping the scope achievable within one day
-- **Full-stack integration**: connecting the React frontend to the FastAPI backend (accounts, cloud save, places, photo check)
-- **Cloud deployment**: shipping the frontend on Cloudflare and the API on Render so the team could demo a live URL on their phones
-:::
+Each day the user gets **one small outdoor quest**, such as *"Capture today's sky"*. The quest is locked for 24 hours. The user takes a fresh photo in the app's own camera, answers a one-line journal prompt, and shares it with approved friends only. Streaks earn tokens that dress up a pixel-art companion. There is **no public feed and no endless scroll**.
 
-## 2. How It Works
+## 3. My Role and Contributions
 
-```text
-Pick a category (Nature · Sky · Pets · Friends · Movement · Location)
-→ one quest, locked for 24 hours
-→ take a photo in the in-app camera (no gallery upload)
-→ AI photo check: does it fit the prompt? was it taken outdoors?
-→ one-line journal entry + minutes spent outside
-→ share with approved friends · earn streak tokens · dress up your companion
-```
+This was a team project. The table separates my own contributions from the work of the team as a whole.
 
-| Feature | What it does |
+| | |
 |---|---|
-| Daily quest | One prompt per 24 hours, with a "Surprise me" option |
-| Location quests | Choose a distance and walk time; the app finds a real public place nearby and shows it on a pixel-art map with walking directions |
-| Photo check | Zero-shot classification checks the photo against the quest (details below) |
-| Journal | Notebook, tree memories, and gratitude entries, with weekly stats |
-| Companion | Streak tokens buy outfits in a shop; milestones unlock new items |
-| Friends | Private sharing with approved friends: likes and comments, no public feed |
+| **My contributions** | **Team leadership**: coordinated a team of four and kept the scope achievable within one day |
+| | **Product direction**: shaped the daily-quest concept and the core user flow |
+| | **AI approach**: proposed using a small image classification model to check photos, with fine-tuning if needed. The team used a pretrained MobileCLIP2 model zero-shot; we did not fine-tune it |
+| | **Application development and integration**: connected the frontend and backend into one working application |
+| | **Cloud deployment**: deployed the frontend on Cloudflare and the backend on Render, so the app could be demoed live on phones |
+| **Team (all four members)** | Built the frontend, backend, photo-check pipeline, map integration and pixel-art design together |
 
-## 3. Architecture
+I did not design the model architecture or train the model. My contribution to the AI part was the technical direction and integrating the model into the application.
+
+## 4. Technical Approach and Architecture
 
 | Layer | Technology |
 |---|---|
@@ -73,55 +63,56 @@ Pick a category (Nature · Sky · Pets · Friends · Movement · Location)
 | Backend | FastAPI (Python) · hosted on **Render** |
 | Data | SQLite: accounts, streaks, closet, journal, photos |
 | Maps | Google **Places API (New)** for nearby public places, **Maps Static API** for the restyled map |
-| ML | PyTorch + **MobileCLIP2-S0** via `open_clip`, running on the server's CPU |
+| ML | PyTorch + pretrained **MobileCLIP2-S0** via `open_clip`, running on the server's CPU |
 
-Two choices kept the demo robust:
-
-- **The frontend works without the backend.** If the API is unreachable, the app falls back to local storage, demo places and a drawn map, so a failing dependency never takes the demo down.
-- **The Google API key stays on the server.** The browser never sees it, and the key is restricted to the two Maps APIs it needs.
-
-## 4. AI Photo Check — Zero-shot with MobileCLIP2
-
-The photo check answers two questions with no training data at all: **does the photo match the prompt**, and **was it taken outdoors**?
-
-It uses CLIP-style zero-shot classification. The photo and a set of text descriptions are embedded into the same space. A softmax over their similarities then shows which descriptions fit the photo best.
-
-```python
-labels = targets + distractors + NEGATIVES
-image_emb = model.encode_image(preprocess(img).unsqueeze(0))
-image_emb = image_emb / image_emb.norm(dim=-1, keepdim=True)
-
-probs = (logit_scale * image_emb @ text_emb(labels).T).softmax(-1)[0]
-match = probs[: len(targets)].sum()      # P(photo fits the quest)
+```text
+Pick a category (Nature · Sky · Pets · Friends · Movement · Location)
+→ one quest, locked for 24 hours
+→ take a photo in the in-app camera (no gallery upload)
+→ photo check: does it fit the prompt? was it taken outdoors?
+→ one-line journal entry + minutes spent outside
+→ share with approved friends · earn streak tokens · dress up your companion
 ```
 
-The tricky part was **choosing the labels**, not the model:
+Two design decisions kept the demo robust:
 
-- **Targets** describe the quest, e.g. *"a photo of the sky"*, *"a photo of clouds"*.
-- **Negatives** catch common ways of gaming it: *"a photo of a room indoors"*, *"a screenshot of a phone or computer screen"*, *"a photo of food on a plate"*, *"a dark blurry photo"*.
-- **Distractors are category-aware.** Outdoor scenery categories overlap: a tree photo shows sky, and a walk passes trees. So nature, sky, movement and location don't compete against each other. Pets and people are distinct enough to act as distractors.
-- A separate three-way check (*outdoors / indoors / screenshot*) estimates whether the photo was taken outside.
+- **The frontend works without the backend.** If the API is unreachable, the app falls back to local storage, demo places and a drawn map.
+- **The Google API key stays on the server.** The browser never sees it, and the key is restricted to the two Maps APIs it needs.
 
-The match score maps to a soft verdict: **likely** (≥ 0.5), **possible** (≥ 0.15) or **unlikely**. Because zero-shot models can be wrong, the result is shown as a **suggestion and never blocks posting**. A wellness app shouldn't punish someone who did go outside.
+## 5. Implementation — Zero-shot Photo Check
 
-::: {.callout-tip}
-## Why MobileCLIP2
-MobileCLIP2-S0 is small enough to run on a CPU-only server (about 300 MB, around 10 seconds to load), and it needs no labelled data. That made it workable for a one-day build. The model loads in a background thread, and the app returns a demo answer until it is ready, so startup never blocks the API.
-:::
+The photo check answers two questions without any training data: does the photo match the quest, and was it taken outdoors?
 
-## 5. Privacy & Safety
+The team's implementation uses CLIP-style zero-shot classification. The photo and a set of text descriptions are embedded into the same space, and a softmax over their similarities shows which descriptions fit the photo best:
 
-For a photo-sharing app, a few safeguards were built in from the start:
+- **Target descriptions** for the quest, e.g. *"a photo of the sky"*
+- **Negative descriptions** for common non-matches, e.g. *"a photo of a room indoors"*, *"a screenshot of a phone or computer screen"*
+- A separate check (*outdoors / indoors / screenshot*) for whether the photo was taken outside
 
-- **No public feed**: posts go to approved friends only
-- **Location data stripped**: uploaded photos are re-encoded on the server, which removes GPS metadata
-- **Rate limiting** on the photo-check endpoint and **upload size limits** (4 MB)
-- **Passwords hashed with scrypt**; sessions use bearer tokens
-- **Licences checked**: MobileCLIP2 weights are research-licensed, so the model can be switched off (or swapped) before any commercial launch
+```python
+probs = (logit_scale * image_emb @ text_emb(labels).T).softmax(-1)[0]
+match = probs[: len(targets)].sum()      # share of probability on the quest's descriptions
+```
 
-## 6. What I Learned
+The score maps to a soft verdict (*likely / possible / unlikely*). It is shown as a **suggestion and never blocks posting**, because a wellness app should not punish someone who did go outside.
 
-- **Scope is the main decision in a one-day build.** Giving every external dependency (API, model, maps) a fallback keeps the core loop usable even when one of them fails.
-- **Zero-shot ML is mostly prompt design.** Label wording, negatives and category-aware distractors mattered more than the model itself.
-- **ML in a wellness product should be gentle.** A confidence score works better as a nudge than as a gate.
-- **Leading a small team** meant switching between product, integration and deployment throughout the day, and keeping everyone working towards one demo.
+## 6. Evaluation and Results
+
+- **Ranked 13th of 39 teams** (top 33%)
+- A working, deployed application demoed live on phones
+
+We did **not** formally evaluate the photo-check model (for example, accuracy on a labelled set of photos). Its verdict thresholds are fixed values in the code rather than tuned on data.
+
+## 7. Limitations and Future Improvements
+
+- **Evaluate the classifier.** Build a small labelled set of quest photos and measure how often the verdict is correct before relying on it.
+- **Fine-tune, as originally proposed.** A small model fine-tuned on outdoor and nature photos could be more reliable than zero-shot prompts.
+- **Licensing.** The MobileCLIP2 weights are released for research use, so the model would need to be replaced before any commercial launch.
+- **Real friend connections.** Friends and the weather panel were still sample data in the hackathon version.
+- **Privacy safeguards** already in place should be kept: photos are re-encoded to strip GPS data, uploads are size-limited and the photo check is rate-limited.
+
+## 8. What I Learned
+
+- Leading a team in a one-day build is mostly about scope: deciding early what the demo must show, and what can be mocked or left out.
+- Choosing a pretrained model and integrating it into an application is a different skill from training one. The next step for me is to evaluate and fine-tune a model properly.
+- Deployment was part of the product, not an afterthought: phone browsers only allow camera access over HTTPS, so the in-app camera could only be demoed from a live deployment.

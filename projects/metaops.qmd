@@ -13,6 +13,16 @@ toc: true
 | **Stack** | OpenStack · CloudKitty · Heat · Prometheus · Ceilometer · Managed Grafana |
 :::
 
+## Scope at a Glance
+
+| | |
+|---|---|
+| **Feature areas I developed** | 4: monitoring, credit-based billing, resource approvals, backup |
+| **Resource approval workflows** | 3 resource types: Instance, Volume, Network |
+| **In production** | The Instance approval workflow was used in live operation |
+| **Billable resource types** | 4: CPU, RAM, Storage, Network |
+| **Monitoring metrics** | 17 working metrics: 9 for instances, 8 for volumes |
+
 ## 1. Overview
 
 A cloud management console that lets users manage OpenStack-based private cloud resources while giving operators control over them.
@@ -28,7 +38,7 @@ Key features:
 - Monitoring (Prometheus / Ceilometer / Managed Grafana)
 
 ::: {.callout-note}
-## My Role
+## My Contributions
 I was involved in developing and operating this console across several stages over about three years.
 
 - Developed the MetaOps Console **monitoring feature** (2023.12–2024.06): integrated metrics collected from Prometheus and Ceilometer into the in-house console
@@ -99,6 +109,8 @@ List of created GPU VM instances, with per-flavor status visible (Fixed IP maske
 
 Rather than letting users create resources without limit, I designed and implemented a structure that manages cloud resources through a request-and-approval flow, built on **Adjutant** and **Mistral**.
 
+I implemented approval workflows for three resource types (**Instance, Volume and Network**). The Instance workflow, shown in the scenarios below, was used in live operation.
+
 ### Architecture
 
 MetaOps itself is deployed only in a single region (Region One) as the entry point for both users and admins, while Adjutant and Mistral are each deployed per-region so requests can be routed to and executed in whichever region the user selects.
@@ -156,6 +168,7 @@ flowchart TD
 
 What this covers:
 
+- Rating four billable resource types: **CPU, RAM, Storage and Network**
 - Aggregating resource usage per user / per project
 - Admin console features for prepaid credits: creation, top-up, deduction, expiry extension
 - Detailed usage breakdown by Instance (GPU VM) / Volume
@@ -199,6 +212,7 @@ This is a separate use of OpenSearch from the AIOps project (Section 6), where O
 ## 7. Monitoring
 
 - Integrated metrics collected from Prometheus and Ceilometer into the console to display VM/resource status
+- 17 working metrics in the console: 9 for instances and 8 for volumes
 - Provided infrastructure monitoring dashboards via Managed Grafana
 
 ## 8. What I Learned

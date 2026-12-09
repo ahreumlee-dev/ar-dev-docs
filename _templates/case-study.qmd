@@ -1,0 +1,36 @@
+---
+title: "PROJECT NAME"
+subtitle: "One-line description"
+toc: true
+---
+
+::: {.project-meta}
+| | |
+|---|---|
+| **Role** | |
+| **Context** | Personal / team of N / company project |
+| **Period** | |
+| **Stack** | |
+:::
+
+## 1. Project Overview
+
+## 2. Problem Statement
+
+## 3. Technical Approach
+
+## 4. System Architecture
+
+## 5. My Role and Contributions
+
+Separate clearly: what I did myself · what I integrated or tested · what the team built.
+
+## 6. Implementation
+
+## 7. Evaluation and Results
+
+Only verified numbers. If something was not measured, say so.
+
+## 8. Technical Challenges
+
+## 9. Limitations and Future Improvements

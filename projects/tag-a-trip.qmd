@@ -1,6 +1,6 @@
 ---
 title: "Tag A Trip"
-subtitle: "Travel Planning & Review-Sharing Platform — University Capstone Project"
+subtitle: "Travel Planning Platform with a Collaborative Filtering Recommender — University Capstone Project"
 toc: true
 ---
 
@@ -11,7 +11,7 @@ toc: true
 | **Domain** | Travel planning / social platform |
 | **Period** | 2024.07 – 2024.11 |
 | **Context** | Capstone (graduation) project, B.Sc. Computer Engineering, Hongik University |
-| **Stack** | React · Zustand · Sass · Spring Boot · Gradle · Jenkins · AWS (EC2 · S3 · RDS) |
+| **Stack** | React · Zustand · Sass · Spring Boot · Gradle · Jenkins · AWS (EC2 · S3 · RDS) · Python · pandas · scikit-learn |
 :::
 
 ::: {#fig-logo}
@@ -25,12 +25,13 @@ Tag A Trip logo
 Tag A Trip is a web platform for **planning a trip and sharing reviews afterwards**, all in one place. Users build a travel plan (places, route, schedule), plan together with friends, and after the trip turn that plan into a review others can browse.
 
 ::: {.callout-note}
-## My Role
+## My Contributions
 I led the team and was responsible for the project end to end.
 
 - Ran overall planning: requirements gathering, scoping, and the schedule
 - Led system design, applying the methods I had learned in Software Engineering coursework (user stories → screen design → sequence diagrams → API specification)
 - Developed the frontend: shared layout, login, sign-up, friend requests, and the travel-plan creation UI
+- Implemented the place recommendation module in Python (user-based collaborative filtering, see [Section 5](#place-recommendation))
 - Built the deployment pipeline on AWS with Jenkins — learning Gradle and Spring Boot builds from scratch to do it
 :::
 
@@ -96,7 +97,7 @@ The initial architecture (above) included Redux, Keycloak, and Kubernetes. As th
 
 ## 5. Place Recommendation
 
-The project included a Python module that recommends **types of places** (e.g. museums, beaches, cafés) based on the categories a user says they like. It uses **user-based collaborative filtering** over a public Google review-ratings dataset (average ratings per user across ~24 travel categories).
+I implemented a Python module that recommends **types of places** (e.g. museums, beaches, cafés) based on the categories a user says they like. It uses **user-based collaborative filtering** over a public Google review-ratings dataset (average ratings per user across ~24 travel categories).
 
 ```text
 User's liked categories

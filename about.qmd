@@ -3,42 +3,55 @@ title: "About"
 toc: false
 ---
 
-## Amber Lee
+## Ahreum (Amber) Lee
 
-Platform / Infrastructure Engineer
+Software Engineer | Applied AI & Machine Learning Systems
 
-Amber worked at Devstack for about three years as a Cloud & AI Platform Engineer, building and operating platforms based on Kubernetes, Kubeflow, and OpenStack. Across services actually delivered to end users, she worked through multiple layers of the platform — backend development, authentication integration, GPU workload operations, cloud resource management, billing, monitoring, and troubleshooting. More recently, she has been extending her infrastructure operations experience into AIOps by connecting it with a LangGraph-based LLM Agent.
+I spent about three years at Devstack as a Cloud & AI Platform Engineer, building and operating platforms based on Kubernetes, Kubeflow and OpenStack. Working on services used by real customers, I covered many layers of the platform: backend development, authentication, GPU workload operations, cloud resource management, billing, monitoring and troubleshooting. Over the last two years of that role, I also connected this infrastructure experience to LLM-based tools, evolving a Slack bot into an AIOps prototype built with LangGraph and MCP.
 
-She is now pursuing an MSc in Data Science at the University of Bath (from September 2026).
+I am now studying for an MSc in Data Science at the University of Bath (from September 2026). I want to understand machine learning from its mathematical and statistical foundations, not only through APIs, and to combine that with my engineering background to build reliable, end-to-end AI systems.
+
+## Career Interests
+
+- AI Engineer / Applied AI Engineer
+- Machine Learning Engineer / MLOps Engineer
+- AI Systems Engineer, or Software Engineer specialising in AI/ML systems
 
 ## Professional Experience
 
-**Devstack — Cloud & AI Platform Engineer** (2023 – Present)
+**Devstack — Cloud & AI Platform Engineer** (2023 – 2026)
 
-- Developed and enhanced an OpenStack-based cloud console (MetaOps Console)
+- Developed and enhanced an OpenStack-based cloud console ([MetaOps Console](projects/metaops.qmd))
 - Integrated monitoring (Prometheus) and billing (CloudKitty)
 - Built automated resource-request workflows using Adjutant and Mistral
 - Developed a backup UI based on OpenStack Freezer
 - Deployed and operated services in Kubernetes environments
-- Built and operated AI competition platforms (KAIST, Korea Astronomy and Space Science Institute)
+- Built and operated GPU environments for two runs of a joint KAIST and Korea Astronomy and Space Science Institute AI competition within one month ([AI Competition Platform](projects/ai-competition.qmd))
 - Integrated JupyterHub and Kubeflow for AI environments
-- Developed AI-security integration based on Snort + OpenWebUI
+- Developed an AIOps prototype with LangGraph, MCP servers and OpenWebUI ([AIOps Platform](projects/aiops.qmd)), and an AI-security integration based on Snort and OpenWebUI
 - Contributed to proposals for government-funded AI projects, including CWE-based security data and AI platforms
 
 ## Education
 
+- **University of Bath** — MSc Data Science (2026 – ), Global Excellence Scholarship recipient
 - **Hongik University** — B.Sc. Computer Engineering (2018 – 2024); capstone project: [Tag A Trip](projects/tag-a-trip.qmd)
 - **HyperionDev** — [Data Science Bootcamp](projects/bootcamp.qmd), UK (2023)
-- **University of Bath** — MSc Data Science (2026.09 – ), Global Excellence Scholarship recipient
 
 ## Skills
 
-- **Cloud & DevOps**: OpenStack, Kubernetes, Docker, AWS
-- **Backend / Frontend**: FastAPI, Next.js, React
-- **AI Platforms**: Kubeflow, JupyterHub, OpenWebUI
-- **Monitoring**: Prometheus, CloudKitty
+**Professional experience**
+
+- **Cloud & DevOps**: OpenStack, Kubernetes, Docker, AWS, GCP
+- **Backend / Frontend**: Python, FastAPI, React, Next.js, SQL
+- **AI platforms & applied AI**: Kubeflow, JupyterHub, OpenWebUI, LangGraph, MCP
+- **Monitoring & billing**: Prometheus, Grafana, CloudKitty
 - **Security**: Keycloak (OIDC), Snort
-- **Languages**: Python, JavaScript, SQL
+
+**Currently developing (MSc Data Science)**
+
+- Machine learning and deep learning
+- Statistical modelling and inference
+- Mathematical foundations: linear algebra, probability, optimisation
 
 ## Contact
 

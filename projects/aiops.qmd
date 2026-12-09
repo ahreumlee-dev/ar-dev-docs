@@ -1,6 +1,6 @@
 ---
 title: "AIOps Platform"
-subtitle: "AIOps System Connecting an LLM Agent to Existing Infrastructure Platforms"
+subtitle: "An LLM Agent Prototype Connecting Existing Infrastructure Platforms to Natural-language Operations"
 toc: true
 ---
 
@@ -9,33 +9,40 @@ toc: true
 |---|---|
 | **Role** | Platform / Infrastructure Engineer |
 | **Domain** | LLM Agent-based AIOps |
-| **Period** | 2024 – 2026 (ongoing) |
-| **Stack** | LangGraph · OpenWebUI · MCP (K8sGPT · Grafana · OpenSearch) · Keycloak · FastAPI · Slack · Snort · Logstash |
+| **Period** | 2024 – 2026 |
+| **Stack** | LangGraph · OpenWebUI · MCP (K8sGPT · Grafana · OpenSearch) · OpenStack SDK · Keycloak · FastAPI · Slack · Snort · Logstash |
 :::
 
 ## 1. Overview
 
-An AIOps system that connects infrastructure operations experience with an LLM-based interface, letting operators query infrastructure state and get support for operational tasks in natural language. This wasn't a one-off project — it **evolved across three stages**.
+An AIOps system that connects infrastructure operations experience with an LLM-based interface, letting operators query infrastructure state and get support for operational tasks in natural language. It was not a one-off project: it **evolved across three stages**.
+
+::: {.callout-important}
+## Prototype status
+The current stage is a **working prototype**, not a production-grade autonomous agent. It demonstrates the architecture (agent graph, MCP tool integration, authentication) on real infrastructure tools.
+:::
 
 ```text
 Slack-based single tool-calling bot (2024)
         ↓
 RAG + OpenWebUI integration for security event analysis (2025)
         ↓
-LangGraph-based multi-agent + multi-MCP-server integration (2026)
+LangGraph-based multi-agent + multi-MCP-server integration (2025 – 2026)
 ```
 
 ::: {.callout-note}
-## My Role
-- Developed and built a Slack-integrated K8s LLM bot (Azure Marketplace, 2024.03–2025.05)
-- Integrated an in-house security-vulnerability RAG with OpenWebUI and deployed it alongside a Snort/Logstash-based log pipeline (2025.05–2025.10)
-- Designed and implemented a LangGraph-based multi-agent architecture, integrated MCP servers (K8sGPT, Grafana, OpenSearch), built an MCP server management UI, developed a SQLite-based dynamic MCP registry, and applied OpenTelemetry/Jaeger tracing (2025– )
+## My Contributions
+- **Stage 1** (2024.03 – 2025.05): developed and built a Slack-integrated K8s LLM bot (Azure Marketplace)
+- **Stage 2** (2025.05 – 2025.10): integrated an in-house security-vulnerability RAG with OpenWebUI and deployed it alongside a Snort/Logstash-based log pipeline
+- **Stage 3** (2025 – 2026): designed and implemented a LangGraph-based multi-agent architecture, integrated MCP servers (K8sGPT, Grafana, OpenSearch), built an MCP server management UI, developed a SQLite-based dynamic MCP registry, and applied OpenTelemetry/Jaeger tracing
+- **OpenWebUI integration**: integrated the AIOps MCP server I developed into OpenWebUI
+- **OpenStack SDK**: developed, integrated and tested the retrieval of OpenStack instance information and status
 - Debugged and resolved infrastructure issues that came up at each stage
 :::
 
 ## 2. Stage 1 — Slack-integrated K8s LLM Bot
 
-Built a conversational bot that, when mentioned in Slack, calls the K8sGPT tool to analyze Pod status and answer in natural language.
+Built a conversational bot that, when mentioned in Slack, calls the K8sGPT tool to analyse Pod status and answer in natural language.
 
 **Example — diagnosing CrashLoopBackOff**
 
@@ -66,7 +73,7 @@ Example of the Slack bot (k8srca) diagnosing a CrashLoopBackOff Pod via the K8sG
 
 ## 3. Stage 2 — Security-Vulnerability RAG + OpenWebUI Integration
 
-Extended the existing K8s-focused bot with a pipeline that lets security events detected in network traffic be queried and analyzed in natural language.
+Extended the existing K8s-focused bot with a pipeline that lets security events detected in network traffic be queried and analysed in natural language.
 
 ::: {#fig-security-rag-arch}
 ![](../images/aiops/security-rag-architecture.png)
@@ -82,7 +89,7 @@ The security event analysis pipeline, from Snort-based traffic detection through
 
 At this stage I put into practice the interaction pattern where OpenWebUI's LLM converts a natural-language query into a structured tool call and then explains the result back to the user — which became the foundation for the next stage's LangGraph-based multi-agent structure.
 
-## 4. Stage 3 — LangGraph-based Multi-agent AIOps Platform (current)
+## 4. Stage 3 — LangGraph-based Multi-agent AIOps Prototype
 
 Extended the original single-bot structure into a LangGraph-based multi-agent architecture and integrated multiple MCP servers (K8sGPT, Grafana, OpenSearch).
 
@@ -107,7 +114,7 @@ flowchart TD
 
 ### OpenWebUI Integration
 
-In this architecture, OpenWebUI **acts as both the MCP Host and the MCP Client at the same time**.
+I integrated the AIOps MCP server I developed into OpenWebUI. In this architecture, OpenWebUI **acts as both the MCP Host and the MCP Client at the same time**.
 
 ```text
 User → OpenWebUI (MCP Host/Client) → Authentication → AIOps Backend → Agent → MCP Server (Tool) → Response
@@ -146,6 +153,10 @@ flowchart TD
 - **tool execution & result**: queries Pod status through the K8sGPT MCP and, if needed, restarts the Pod and rechecks stability
 - **final response**: synthesizes the full state (whether a restart happened, the target Pod, etc.) into an investigation report
 
+### OpenStack SDK — Instance Information and Status
+
+Alongside the Kubernetes and monitoring tools, I developed, integrated and tested the retrieval of **OpenStack instance information and status** using the OpenStack SDK. This extends the prototype beyond Kubernetes to OpenStack, the cloud platform I also worked on in the [MetaOps Cloud Console](metaops.qmd).
+
 ### Example Agent Request
 
 ```text
@@ -164,7 +175,13 @@ Agent → Tool Selection → Infrastructure/Monitoring MCP (K8sGPT/Grafana) → 
 - Managed agent state and designed conditional/loop nodes
 - Implemented tool calling and per-agent tool filtering across multiple MCP servers
 
-## 6. What I Learned
+## 6. Limitations and Next Steps
+
+- **Prototype, not production.** Automated actions such as Pod restarts would need stronger guardrails, approval steps and audit logging before running on production clusters.
+- **Rule-based decisions.** The restart decision is a rule-based conditional node; the LLM is used for diagnosis and reporting rather than for deciding actions.
+- **Evaluation.** A natural next step is a systematic evaluation of agent behaviour (correct tool selection, diagnosis quality, failure handling), which I plan to explore in an independent agent project.
+
+## 7. What I Learned
 
 - Experience gradually evolving a Slack-based single tool-calling bot into a LangGraph-based multi-agent structure
 - Experience designing an architecture where OpenWebUI serves as an MCP Host/Client

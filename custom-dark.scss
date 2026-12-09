@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+
+// Dark theme — same palette as the business card, inverted for reading at night
+$body-bg:    #0E1626;
+$body-color: #DCE3EE;
+$link-color: #C9D6EA;
+$code-bg:    #111B30;
+$code-color: #E6ECF5;
+$navbar-bg:  #0B1A33;
+$footer-bg:  #0B1A33;
+
+/*-- scss:rules --*/
+
+body {
+  background-color: #0E1626;
+  color: #DCE3EE;
+  /* override the light-mode variables defined on :root in styles.css */
+  --ink: #C9D6EA;
+  --card: #15213A;
+  --paper: #111B30;
+  --line: #2A3A57;
+  --text: #DCE3EE;
+  --text-2: #B3BFD1;
+  --slate: #9AA8BE;
+  --orange-text: #F2A066;
+  --orange-soft: #2A2016;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body .hero {
+  background: #13294B;
+  border: 1px solid #2A3A57;
+}
+
+body .download-btn {
+  background: #13294B;
+  border: 1px solid #2A3A57;
+  border-bottom: 3px solid #E8762B;
+}
+
+body .download-btn:hover {
+  background: #1B3866;
+}
+
+body figure img {
+  background: #ffffff;   /* screenshots and diagrams keep a light frame */
+}
+
+h1, h2, h3, h4,
+.project-card h3 a,
+.quarto-grid-item .card-title {
+  color: #E6ECF5 !important;
+}
+
+h2 {
+  border-bottom-color: #2A3A57;
+}
+
+.quarto-title .subtitle {
+  color: #9AA8BE;
+}
+
+a {
+  color: #C9D6EA;
+}
+
+a:hover {
+  color: #F2A066;
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a {
+  color: #9AA8BE;
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+#TOC ul > li > a.active,
+nav[role="doc-toc"] a.active {
+  color: #F2A066 !important;
+  border-left-color: #E8762B !important;
+}
+
+.navbar .dropdown-menu {
+  background-color: #15213A;
+  border-color: #2A3A57;
+}
+
+.navbar .dropdown-item {
+  color: #DCE3EE;
+}
+
+.navbar .dropdown-item:hover {
+  background-color: #1B2A47;
+  color: #F2A066;
+}
+
+.table {
+  --bs-table-color: #DCE3EE;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #2A3A57;
+}
+
+pre, pre code, div.sourceCode, div.sourceCode pre, code {
+  color: #E6ECF5;
+}
+
+pre, div.sourceCode {
+  background-color: #111B30 !important;
+}

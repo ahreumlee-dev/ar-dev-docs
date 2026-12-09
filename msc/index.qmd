@@ -1,6 +1,6 @@
 ---
-title: "MSc"
-subtitle: "Notes, projects and talks from my MSc Data Science at the University of Bath"
+title: "Academic"
+subtitle: "MSc Data Science at the University of Bath — talks, teaching and academic activities"
 toc: false
 listing:
   contents: "*/index.qmd"
@@ -12,3 +12,5 @@ listing:
   fields: [image, date, title, description, categories]
   date-format: "D MMM YYYY"
 ---
+
+I started the **MSc Data Science at the University of Bath** in September 2026, supported by a Global Excellence Scholarship. This page collects my academic activities, including technical sessions I have given. Earlier data science training is covered in the [Data Science Bootcamp](../projects/bootcamp.qmd) (HyperionDev, 2023).

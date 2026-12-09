@@ -1,0 +1,40 @@
+---
+title: "TITLE"
+subtitle: "One-line summary of the concept"
+date: YYYY-MM-DD
+categories: [Technical Note, CATEGORY]   # e.g. Statistics & Bayesian Methods
+description: "One sentence shown on the listing card."
+toc: true
+---
+
+## Overview and Motivation
+
+What is the concept, and why does it matter in practice?
+
+## Mathematical Background
+
+State the key definitions and results. Use LaTeX:
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+
+## Method
+
+Explain the algorithm or method step by step, in your own words.
+
+## Worked Example
+
+A small example (by hand or with a few lines of code) that makes the idea concrete.
+
+## Interpretation
+
+What does this mean in practice? When does it help, and when does it mislead?
+
+## Limitations
+
+Assumptions, failure cases and common mistakes.
+
+## References
+
+- Author, *Title* (Year). Link.

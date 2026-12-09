@@ -5,31 +5,29 @@ project:
 website:
   title: "Ahreum (Amber) Lee"
   site-url: https://ahreumlee-dev.github.io/ar-dev-docs/
-  description: "MSc Data Science · Former Platform & Infrastructure Engineer — Portfolio"
+  description: "Software Engineer — Applied AI & Machine Learning Systems · MSc Data Science, University of Bath"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - href: about.qmd
-        text: About
-      - href: msc/index.qmd
-        text: MSc
-      - text: Projects
+      - text: AI Projects
+        menu:
+          - href: projects/aiops.qmd
+            text: AIOps Platform
+          - href: projects/tiny-nature-club.qmd
+            text: Tiny Nature Club (Hackathon)
+          - href: projects/tag-a-trip.qmd
+            text: Tag A Trip — Recommendation
+      - text: Engineering
         menu:
           - href: projects/ai-competition.qmd
             text: AI Competition Platform
           - href: projects/metaops.qmd
             text: MetaOps Cloud Console
-          - href: projects/aiops.qmd
-            text: AIOps Platform
-          - href: projects/tiny-nature-club.qmd
-            text: Tiny Nature Club (Hackathon)
-          - text: "---"
-          - text: "Earlier Work"
-          - href: projects/tag-a-trip.qmd
-            text: Tag A Trip (Capstone)
-          - href: projects/bootcamp.qmd
-            text: Data Science Bootcamp
+      - href: msc/index.qmd
+        text: Academic
+      - href: about.qmd
+        text: About
     right:
       - icon: github
         href: https://github.com/ahreumlee-dev
@@ -39,15 +37,17 @@ website:
         aria-label: LinkedIn
 
   page-footer:
-    center: "© 2026 Amber Lee"
+    center: "© 2026 Ahreum (Amber) Lee"
 
 format:
   html:
     theme:
       light: [cosmo, custom.scss]
+      dark: [cosmo, custom.scss, custom-dark.scss]
     css: styles.css
     toc: true
     toc-depth: 3
+    html-math-method: mathjax
     number-sections: false
     code-copy: true
     highlight-style: github
