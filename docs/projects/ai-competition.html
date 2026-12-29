@@ -377,27 +377,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">1. Overview</a></li>
   <li><a href="#platform-ui" id="toc-platform-ui" class="nav-link" data-scroll-target="#platform-ui">2. Platform UI</a></li>
-  <li><a href="#system-architecture" id="toc-system-architecture" class="nav-link" data-scroll-target="#system-architecture">3. System Architecture</a></li>
-  <li><a href="#kubernetes-kubeflow" id="toc-kubernetes-kubeflow" class="nav-link" data-scroll-target="#kubernetes-kubeflow">4. Kubernetes / Kubeflow</a></li>
-  <li><a href="#authentication-keycloak" id="toc-authentication-keycloak" class="nav-link" data-scroll-target="#authentication-keycloak">5. Authentication — Keycloak</a></li>
-  <li><a href="#submission-scoring-system" id="toc-submission-scoring-system" class="nav-link" data-scroll-target="#submission-scoring-system">6. Submission &amp; Scoring System</a>
+  <li><a href="#finding-needs-the-organisers-had-not-asked-for" id="toc-finding-needs-the-organisers-had-not-asked-for" class="nav-link" data-scroll-target="#finding-needs-the-organisers-had-not-asked-for">3. Finding Needs the Organisers Had Not Asked For</a></li>
+  <li><a href="#system-architecture" id="toc-system-architecture" class="nav-link" data-scroll-target="#system-architecture">4. System Architecture</a></li>
+  <li><a href="#kubernetes-kubeflow" id="toc-kubernetes-kubeflow" class="nav-link" data-scroll-target="#kubernetes-kubeflow">5. Kubernetes / Kubeflow</a></li>
+  <li><a href="#authentication-keycloak" id="toc-authentication-keycloak" class="nav-link" data-scroll-target="#authentication-keycloak">6. Authentication — Keycloak</a></li>
+  <li><a href="#submission-scoring-system" id="toc-submission-scoring-system" class="nav-link" data-scroll-target="#submission-scoring-system">7. Submission &amp; Scoring System</a>
   <ul class="collapse">
   <li><a href="#submission-handling" id="toc-submission-handling" class="nav-link" data-scroll-target="#submission-handling">Submission Handling</a></li>
   <li><a href="#duplicate-detection" id="toc-duplicate-detection" class="nav-link" data-scroll-target="#duplicate-detection">Duplicate Detection</a></li>
   <li><a href="#scoring-job" id="toc-scoring-job" class="nav-link" data-scroll-target="#scoring-job">Scoring Job</a></li>
   </ul></li>
-  <li><a href="#validation-infrastructure" id="toc-validation-infrastructure" class="nav-link" data-scroll-target="#validation-infrastructure">7. Validation Infrastructure</a>
+  <li><a href="#validation-infrastructure" id="toc-validation-infrastructure" class="nav-link" data-scroll-target="#validation-infrastructure">8. Validation Infrastructure</a>
   <ul class="collapse">
   <li><a href="#my-responsibility" id="toc-my-responsibility" class="nav-link" data-scroll-target="#my-responsibility">My Responsibility</a></li>
   </ul></li>
-  <li><a href="#production-troubleshooting" id="toc-production-troubleshooting" class="nav-link" data-scroll-target="#production-troubleshooting">8. Production Troubleshooting</a>
+  <li><a href="#production-troubleshooting" id="toc-production-troubleshooting" class="nav-link" data-scroll-target="#production-troubleshooting">9. Production Troubleshooting</a>
   <ul class="collapse">
   <li><a href="#incident-diskpressure" id="toc-incident-diskpressure" class="nav-link" data-scroll-target="#incident-diskpressure">Incident — DiskPressure</a></li>
   <li><a href="#incident-mariadb-connection-exhaustion" id="toc-incident-mariadb-connection-exhaustion" class="nav-link" data-scroll-target="#incident-mariadb-connection-exhaustion">Incident — MariaDB Connection Exhaustion</a></li>
   <li><a href="#incident-large-model-upload" id="toc-incident-large-model-upload" class="nav-link" data-scroll-target="#incident-large-model-upload">Incident — Large Model Upload</a></li>
   <li><a href="#incident-notebook-oom" id="toc-incident-notebook-oom" class="nav-link" data-scroll-target="#incident-notebook-oom">Incident — Notebook OOM</a></li>
+  <li><a href="#participant-support" id="toc-participant-support" class="nav-link" data-scroll-target="#participant-support">Participant Support</a></li>
+  <li><a href="#what-changed-between-the-two-runs" id="toc-what-changed-between-the-two-runs" class="nav-link" data-scroll-target="#what-changed-between-the-two-runs">What Changed Between the Two Runs</a></li>
   </ul></li>
-  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">9. What I Learned</a></li>
+  <li><a href="#what-i-learned" id="toc-what-i-learned" class="nav-link" data-scroll-target="#what-i-learned">10. What I Learned</a></li>
   </ul>
 </nav>
     </div>
@@ -489,12 +492,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
+<li>Acted as main technical contact for the competition organisers</li>
+<li>Ran the second competition as sole platform engineer, with some help on testing</li>
+<li>Designed and built the admin dashboard and quiz editor, including participant and submission statistics</li>
+<li>Added anti-cheating controls for the qualifying quiz</li>
 <li>Deployed and validated the 33 GPU-equipped VMs on GCP</li>
 <li>Designed and provisioned per-team infrastructure manifests (Kubeflow Profile / Notebook / PV / PVC)</li>
 <li>Built a Python (Jinja2)-based pipeline to auto-generate manifests</li>
 <li>Operated Kubernetes Notebooks and handled incidents</li>
 <li>Supported Keycloak-based authentication integration</li>
-<li>Supported building the scoring infrastructure (Kubernetes Job-based)</li>
+<li>Designed and built the scoring infrastructure (Kubernetes Job-based)</li>
 <li>Set up and supported a separate GCP validation environment (model validation itself was handled by another team member)</li>
 </ul>
 </div>
@@ -575,8 +582,39 @@ Figure&nbsp;7: Admin — final-round submission status. Shows each team’s subm
 </div>
 <p>The admin UI was built with Ant Design and Tiptap, and lets admins manage the competition schedule and notices.</p>
 </section>
+<section id="finding-needs-the-organisers-had-not-asked-for" class="level2">
+<h2 class="anchored" data-anchor-id="finding-needs-the-organisers-had-not-asked-for">3. Finding Needs the Organisers Had Not Asked For</h2>
+<p>The organisers gave very few explicit requirements for the platform. I identified what running the competition would actually need, then proposed and built it.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>What I built</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Visibility</strong></td>
+<td>Statistics on participant status, qualifying quiz accuracy and completion times, and final-round submissions</td>
+</tr>
+<tr class="even">
+<td><strong>Quiz management</strong></td>
+<td>The organisers wrote the questions; I built a quiz editor supporting Markdown, images and equations, and used it to upload and edit them without code changes</td>
+</tr>
+<tr class="odd">
+<td><strong>Fairness</strong></td>
+<td>For the quiz: copy prevention, and hiding the quiz when a participant leaves the window. For submissions: duplicate detection, submission limits and separate public/private scores</td>
+</tr>
+</tbody>
+</table>
+<p>These browser controls reduce casual cheating; they do not make cheating impossible.</p>
+</section>
 <section id="system-architecture" class="level2">
-<h2 class="anchored" data-anchor-id="system-architecture">3. System Architecture</h2>
+<h2 class="anchored" data-anchor-id="system-architecture">4. System Architecture</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div>
@@ -603,19 +641,19 @@ Figure&nbsp;7: Admin — final-round submission status. Shows each team’s subm
 </div>
 </section>
 <section id="kubernetes-kubeflow" class="level2">
-<h2 class="anchored" data-anchor-id="kubernetes-kubeflow">4. Kubernetes / Kubeflow</h2>
+<h2 class="anchored" data-anchor-id="kubernetes-kubeflow">5. Kubernetes / Kubeflow</h2>
 <p>To give each team an isolated work environment, I created one Kubeflow <strong>Profile</strong> per team (namespace-level isolation + RBAC) and provisioned a <strong>Notebook</strong> and <strong>PV/PVC</strong> inside each.</p>
 <ul>
 <li>Built a pipeline that generates per-team Kubeflow Profile / Notebook / PersistentVolume / PersistentVolumeClaim manifests using Python and Jinja2 templates</li>
 <li>Standardised repetitive infrastructure provisioning across ~30 teams as code</li>
 <li>Connected per-team GPU / CPU / Memory resources and NFS-backed storage</li>
 <li>Managed Notebook Pod lifecycle and handled incidents during operation</li>
-<li>Provided Kubeflow Pipelines alongside Notebooks, while disabling other Kubeflow features to keep the operational scope narrow</li>
-<li>Limited GPU allocation to one per team (no MIG or other GPU-splitting), and designed the operational policy so teams had to stop their Notebook server before running a GPU-requiring pipeline step</li>
+<li>Tested Kubeflow Pipelines internally but did not offer them to participants, keeping the platform focused on Notebooks and the operational scope narrow</li>
+<li>Limited GPU allocation to one per team (no MIG or other GPU-splitting)</li>
 </ul>
 </section>
 <section id="authentication-keycloak" class="level2">
-<h2 class="anchored" data-anchor-id="authentication-keycloak">5. Authentication — Keycloak</h2>
+<h2 class="anchored" data-anchor-id="authentication-keycloak">6. Authentication — Keycloak</h2>
 <p>The authentication structure for accessing the competition web platform and Kubeflow Notebooks.</p>
 <ul>
 <li>Keycloak-based user authentication</li>
@@ -624,7 +662,7 @@ Figure&nbsp;7: Admin — final-round submission status. Shows each team’s subm
 </ul>
 </section>
 <section id="submission-scoring-system" class="level2">
-<h2 class="anchored" data-anchor-id="submission-scoring-system">6. Submission &amp; Scoring System</h2>
+<h2 class="anchored" data-anchor-id="submission-scoring-system">7. Submission &amp; Scoring System</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div>
@@ -679,7 +717,7 @@ Duplicate / New submission</code></pre>
 </section>
 </section>
 <section id="validation-infrastructure" class="level2">
-<h2 class="anchored" data-anchor-id="validation-infrastructure">7. Validation Infrastructure</h2>
+<h2 class="anchored" data-anchor-id="validation-infrastructure">8. Validation Infrastructure</h2>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -720,7 +758,7 @@ Validator</code></pre>
 </section>
 </section>
 <section id="production-troubleshooting" class="level2">
-<h2 class="anchored" data-anchor-id="production-troubleshooting">8. Production Troubleshooting</h2>
+<h2 class="anchored" data-anchor-id="production-troubleshooting">9. Production Troubleshooting</h2>
 <section id="incident-diskpressure" class="level3">
 <h3 class="anchored" data-anchor-id="incident-diskpressure">Incident — DiskPressure</h3>
 <p><strong>Problem.</strong> During operation, some teams generated or compressed large files inside their Notebook environment, causing node storage usage to spike. Kubernetes entered a DiskPressure state and began evicting Notebook Pods.</p>
@@ -762,9 +800,40 @@ Validator</code></pre>
 <h3 class="anchored" data-anchor-id="incident-notebook-oom">Incident — Notebook OOM</h3>
 <p>Investigated Pod/Kernel abnormalities caused by spikes in Notebook memory usage and addressed them by adjusting resource limits.</p>
 </section>
+<section id="participant-support" class="level3">
+<h3 class="anchored" data-anchor-id="participant-support">Participant Support</h3>
+<p>Participants raised issues through a Q&amp;A channel. When a specific team’s environment broke, I contacted them directly by email and helped them recover quickly.</p>
+</section>
+<section id="what-changed-between-the-two-runs" class="level3">
+<h3 class="anchored" data-anchor-id="what-changed-between-the-two-runs">What Changed Between the Two Runs</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>First run</strong></td>
+<td>The schedule was tight, so the full participant flow could not be tested end to end, and a Keycloak authentication issue occurred</td>
+</tr>
+<tr class="even">
+<td><strong>Second run</strong></td>
+<td>I checked the full participant flow before the competition started</td>
+</tr>
+<tr class="odd">
+<td><strong>Limitation</strong></td>
+<td>As the only platform engineer, I could not check everything as thoroughly as I wanted</td>
+</tr>
+<tr class="even">
+<td><strong>Next time</strong></td>
+<td>I would like to automate end-to-end testing of the full participant flow</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="what-i-learned" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-learned">9. What I Learned</h2>
+<h2 class="anchored" data-anchor-id="what-i-learned">10. What I Learned</h2>
 <ul>
 <li>Experience operating multi-user GPU workloads</li>
 <li>Hands-on understanding of the Kubernetes workload lifecycle</li>

@@ -40,12 +40,16 @@ Join competition
 
 ::: {.callout-note}
 ## My Contributions
+- Acted as main technical contact for the competition organisers
+- Ran the second competition as sole platform engineer, with some help on testing
+- Designed and built the admin dashboard and quiz editor, including participant and submission statistics
+- Added anti-cheating controls for the qualifying quiz
 - Deployed and validated the 33 GPU-equipped VMs on GCP
 - Designed and provisioned per-team infrastructure manifests (Kubeflow Profile / Notebook / PV / PVC)
 - Built a Python (Jinja2)-based pipeline to auto-generate manifests
 - Operated Kubernetes Notebooks and handled incidents
 - Supported Keycloak-based authentication integration
-- Supported building the scoring infrastructure (Kubernetes Job-based)
+- Designed and built the scoring infrastructure (Kubernetes Job-based)
 - Set up and supported a separate GCP validation environment (model validation itself was handled by another team member)
 :::
 
@@ -97,7 +101,19 @@ Admin — final-round submission status. Shows each team's submission count, mos
 
 The admin UI was built with Ant Design and Tiptap, and lets admins manage the competition schedule and notices.
 
-## 3. System Architecture
+## 3. Finding Needs the Organisers Had Not Asked For
+
+The organisers gave very few explicit requirements for the platform. I identified what running the competition would actually need, then proposed and built it.
+
+| Area | What I built |
+|---|---|
+| **Visibility** | Statistics on participant status, qualifying quiz accuracy and completion times, and final-round submissions |
+| **Quiz management** | The organisers wrote the questions; I built a quiz editor supporting Markdown, images and equations, and used it to upload and edit them without code changes |
+| **Fairness** | For the quiz: copy prevention, and hiding the quiz when a participant leaves the window. For submissions: duplicate detection, submission limits and separate public/private scores |
+
+These browser controls reduce casual cheating; they do not make cheating impossible.
+
+## 4. System Architecture
 
 ```{mermaid}
 flowchart TD
@@ -115,7 +131,7 @@ flowchart TD
     DB --> LB[Leaderboard]
 ```
 
-## 4. Kubernetes / Kubeflow
+## 5. Kubernetes / Kubeflow
 
 To give each team an isolated work environment, I created one Kubeflow **Profile** per team (namespace-level isolation + RBAC) and provisioned a **Notebook** and **PV/PVC** inside each.
 
@@ -123,10 +139,10 @@ To give each team an isolated work environment, I created one Kubeflow **Profile
 - Standardised repetitive infrastructure provisioning across ~30 teams as code
 - Connected per-team GPU / CPU / Memory resources and NFS-backed storage
 - Managed Notebook Pod lifecycle and handled incidents during operation
-- Provided Kubeflow Pipelines alongside Notebooks, while disabling other Kubeflow features to keep the operational scope narrow
-- Limited GPU allocation to one per team (no MIG or other GPU-splitting), and designed the operational policy so teams had to stop their Notebook server before running a GPU-requiring pipeline step
+- Tested Kubeflow Pipelines internally but did not offer them to participants, keeping the platform focused on Notebooks and the operational scope narrow
+- Limited GPU allocation to one per team (no MIG or other GPU-splitting)
 
-## 5. Authentication — Keycloak
+## 6. Authentication — Keycloak
 
 The authentication structure for accessing the competition web platform and Kubeflow Notebooks.
 
@@ -134,7 +150,7 @@ The authentication structure for accessing the competition web platform and Kube
 - Platform ↔ Keycloak integration
 - Per-team Notebook access control
 
-## 6. Submission & Scoring System
+## 7. Submission & Scoring System
 
 ```{mermaid}
 flowchart TD
@@ -180,7 +196,7 @@ Ran an isolated Kubernetes Job for each submission to perform scoring.
 - **The hidden ground truth is mounted read-only and is never mounted into participant (student) namespaces** — scoring runs in a namespace isolated from participants' own work environment
 - Results are stored in the database and reflected on the leaderboard
 
-## 7. Validation Infrastructure
+## 8. Validation Infrastructure
 
 ::: {.callout-important}
 ## Important — Division of Responsibility
@@ -213,7 +229,7 @@ Validation Notebook
 Validator
 ```
 
-## 8. Production Troubleshooting
+## 9. Production Troubleshooting
 
 ### Incident — DiskPressure
 
@@ -258,7 +274,20 @@ Identified a reverse-proxy buffering/request-handling issue during large model f
 
 Investigated Pod/Kernel abnormalities caused by spikes in Notebook memory usage and addressed them by adjusting resource limits.
 
-## 9. What I Learned
+### Participant Support
+
+Participants raised issues through a Q&A channel. When a specific team's environment broke, I contacted them directly by email and helped them recover quickly.
+
+### What Changed Between the Two Runs
+
+| | |
+|---|---|
+| **First run** | The schedule was tight, so the full participant flow could not be tested end to end, and a Keycloak authentication issue occurred |
+| **Second run** | I checked the full participant flow before the competition started |
+| **Limitation** | As the only platform engineer, I could not check everything as thoroughly as I wanted |
+| **Next time** | I would like to automate end-to-end testing of the full participant flow |
+
+## 10. What I Learned
 
 - Experience operating multi-user GPU workloads
 - Hands-on understanding of the Kubernetes workload lifecycle
